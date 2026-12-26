@@ -59,7 +59,7 @@ export function ProjectCard({
         {/* Visual — full-bleed on top for mobile, one half on desktop. Capped
             on mobile: the card is a fixed height, so every pixel the image
             takes is a pixel the call to action loses. */}
-        <div className="relative aspect-[2/1] max-h-44 w-full shrink-0 overflow-hidden bg-surface-void md:aspect-auto md:max-h-none md:h-full md:w-1/2">
+        <div className="group/cover relative aspect-[2/1] max-h-44 w-full shrink-0 overflow-hidden bg-surface-void md:aspect-auto md:max-h-none md:h-full md:w-1/2">
           <ProjectImage
             src={project.coverImage}
             alt={`${project.title} — ${project.subtitle}`}
@@ -68,10 +68,11 @@ export function ProjectCard({
             priority={priority}
             sizes="(max-width: 48rem) 100vw, 50vw"
           />
+          {/* Eases off while the image itself is hovered, as on FounderCard. */}
           <div
             aria-hidden="true"
             className={clsx(
-              "absolute inset-0 bg-linear-to-tr from-surface-void/80",
+              "absolute inset-0 bg-linear-to-tr from-surface-void/80 transition-opacity duration-500 group-hover/cover:opacity-30 motion-reduce:transition-none",
               accent === "amber" ? "to-amber-ghost" : "to-indigo-ghost",
             )}
           />

@@ -49,7 +49,7 @@ export const SITE = {
   ],
   /** The full positioning statement, for JSON-LD and anywhere length is free. */
   longDescription:
-    "Ridox Studio is a software engineering agency specializing in high-performance web applications, mobile systems, cloud infrastructure, and AI-powered solutions. Built on the principle of Redox duality, balancing design energy with engineering depth.",
+    "Ridox Studio is a software engineering agency specializing in high-performance web applications, mobile systems, cloud infrastructure, and AI-powered solutions. Named after redox, a reaction that only happens as a pair, because good software takes both the client and the studio.",
   /** Note the trailing underscore — @ridoxstudio was taken. */
   twitter: "@ridoxstudio_",
   /**
@@ -88,11 +88,17 @@ export const SCHEMA_IDS = {
   founder: "https://codad5.me/#person",
 } as const;
 
+export const FOUNDER_PORTRAIT = "/team/chibueze-aniezeofor.jpg";
+
 export const FOUNDER = {
   "@type": "Person",
   "@id": SCHEMA_IDS.founder,
   name: "Chibueze Aniezeofor",
-  url: "https://codad5.me",
+  jobTitle: "Founder & Engineer",
+  image: `https://www.ridoxstudio.com${FOUNDER_PORTRAIT}`,
+  // codad5.me, the portfolio, has an expired registration. Point back to it
+  // (and restore its link on FounderCard) once it is renewed.
+  url: "https://www.ridoxstudio.com/about",
   sameAs: ["https://github.com/codad5", "https://www.linkedin.com/in/chibueze-aniezeofor"],
 } as const;
 
