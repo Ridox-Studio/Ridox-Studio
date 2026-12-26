@@ -9,6 +9,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { isMotionReady } from "@/app/lib/load-motion";
 
 /**
  * Phase 1 → doors close over the current page.
@@ -56,7 +57,10 @@ export function TransitionProvider({ children }: { children: React.ReactNode }) 
   const navigate = useCallback(
     (href: string, linkLabel?: string) => {
       if (href === pathname || pendingHref.current) return;
-      pendingHref.current = href;
+      // Without the animation code the doors can never report closing, and the
+      // reader would be stuck behind them. Go straight there instead.
+      const doors = isMotionReady();
+      if (doors) pendingHref.current = href;
 
       setTrail((current) => {
         // Navigating to wherever we came from IS going back, however the
@@ -66,10 +70,15 @@ export function TransitionProvider({ children }: { children: React.ReactNode }) 
         return [...current, pathname].slice(-20);
       });
 
+      if (!doors) {
+        router.push(href);
+        return;
+      }
+
       setLabel(linkLabel ? `// ${linkLabel.toUpperCase()}` : null);
       setPhase("closing");
     },
-    [pathname],
+    [pathname, router],
   );
 
   // Phase 1 complete: the page is fully covered, so it is safe to swap routes.

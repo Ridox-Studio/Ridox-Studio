@@ -306,6 +306,13 @@ html[data-motion="minimal"] #ridox-preloader {
   }
 }
 
+/* A browser without popovers would show the quick menu permanently. */
+@supports not selector(:popover-open) {
+  [popover] {
+    display: none;
+  }
+}
+
 /* Homepage headline. Each line sets its own distance, duration and delay. */
 .hero-rise {
   animation: hero-rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
