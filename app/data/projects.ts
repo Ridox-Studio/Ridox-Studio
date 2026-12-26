@@ -217,10 +217,10 @@ export const PROJECTS: Project[] = [
     category: "client",
     title: "Bolblar",
     metaDescription:
-      "An AI video platform for creators. We built the web app, the credit billing and the Rust service that renders the videos, then handed it to the client.",
-    subtitle: "An AI video platform, built from the first commit and handed over",
+      "An AI video platform for creators. We built the web app, the credit billing and the Rust service that renders the videos.",
+    subtitle: "AI video tools for creators, built end to end",
     description:
-      "Creators bring clips, a script or one long video and get finished vertical videos back. We built it from the first commit: the editors, teams, credit billing, and the separate Rust service that renders the video. The client runs it now and keeps adding to it.",
+      "Creators bring clips, a script or one long video and get finished vertical videos back. We built the whole platform: the editors, teams, credit billing, and the Rust service that renders the video.",
     coverImage: "/projects/bolblar.png",
     techStack: [
       "Next.js 16",
@@ -237,11 +237,10 @@ export const PROJECTS: Project[] = [
     year: 2026,
     featured: true,
     highlights: [
-      { label: "Engagement", value: "Built and handed over" },
+      { label: "Status", value: "Delivered" },
       { label: "Services", value: "Web app · Rust render worker" },
       { label: "Pricing model", value: "Credits and plans" },
     ],
-    credits: "We built and handed over the platform in November 2026. The client has added new tools on top of it since, so the live site shows more than the work described here.",
     features: [
       {
         title: "One long video in, several Shorts out",
