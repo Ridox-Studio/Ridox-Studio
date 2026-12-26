@@ -62,7 +62,7 @@ export function MagneticButton({
   };
 
   const surface = clsx(
-    "inline-flex items-center justify-center gap-3 rounded-full px-8 py-4 font-mono text-xs font-medium tracking-[0.15em] uppercase transition-colors",
+    "inline-flex items-center justify-center gap-3 rounded-full px-8 py-4 font-body text-sm font-semibold transition-colors",
     accent === "amber"
       ? "bg-amber-400 text-surface-void hover:bg-amber-500"
       : "border border-edge-visible bg-transparent text-content-primary hover:border-indigo-300 hover:text-indigo-300",

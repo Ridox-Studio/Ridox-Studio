@@ -10,7 +10,7 @@
 Before anything else, understand what we are **not** building:
 
 - ❌ A standard hero → services → testimonials → footer template
-- ❌ A navbar with logo-left, links-center, CTA-right
+- ❌ A full-width navbar with logo-left, links-center, CTA-right (the glass pill in Section 5 is the exception)
 - ❌ Fade-in cards on scroll
 - ❌ A "dark mode portfolio" with generic gradients
 - ❌ Any layout that looks like it came from a Framer/Webflow template gallery
@@ -256,31 +256,40 @@ Any floating/overlapping element must live inside a `relative` parent. No orphan
 
 ---
 
-## 5. Navigation — The Floating Trigger
+## 5. Navigation: The Glass Pill and the Floating Trigger
 
-**There is no traditional navbar.**
+> **Changed December 2026.** The site first shipped with only the floating
+> trigger. That hid every page behind a small icon, and kept the main menu out
+> of the server HTML. The pill fixes both and keeps the trigger.
 
-### 5.1 Concept: The Reaction Trigger
+One navigation in two states:
 
-A single small floating element — the **Variant 7 logo mark** (just the icon, ~40px) — sits fixed in a corner (bottom-right or top-right). It pulses subtly with the Amber/Indigo seed dot animation.
+- **At the top of the page:** a centred glass pill with the links written out.
+  It is server-rendered, so it works before JavaScript and crawlers read it as
+  the main menu. Below 768px it holds the logo and a Menu button.
+- **After 80px of scroll:** the pill shrinks to the logo mark and flies to the
+  floating trigger, wherever the reader last parked it (bottom right by
+  default). Back at the top, it returns.
 
-**On click/tap**, it expands into a **full-screen overlay menu** that uses the diagonal slash angle of the logo as the visual split:
-- The left half of the overlay carries the Amber tint (`--amber-ghost` background)
-- The right half carries the Indigo tint (`--indigo-ghost` background)
-- A diagonal slash divides them (matching the logo's 45 degree cut angle)
-- Navigation links appear along the diagonal, staggered with entrance animations
-- The overlay dismiss animation reverses — content collapses back into the small logo mark
+The trigger opens the **full-screen overlay menu**, split along the logo's
+diagonal: amber tint on the left, indigo on the right, links staggered down the
+slash. The back control lives inside the pill, so it never covers a heading.
+
+Under reduced motion nothing travels: one control fades out as the other fades in.
 
 ### 5.2 Menu Items
 
 ```
-Work          → scrolls to / reveals the project showcase
-Studio        → scrolls to / reveals internal products and tools
-Process       → scrolls to / reveals the agency workflow
-Contact       → opens the inquiry modal
+Services   /services
+Work       /work
+Products   /studio      (the label changed, the URL did not)
+About      /about
+Blog       /blog
+Contact    /contact     (filled, the one call to action)
 ```
 
-Keep it to 4–5 items maximum. No dropdowns. No sub-menus.
+Six items maximum: that is what the pill holds at 768px. No dropdowns, no
+sub-menus. How we work and Privacy live in the footer.
 
 ### 5.3 Scroll Context Indicator
 

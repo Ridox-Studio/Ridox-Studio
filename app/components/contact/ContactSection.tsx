@@ -19,21 +19,21 @@ export function ContactSection() {
         <Reveal className="flex flex-col items-center gap-6">
           <p className="type-overline font-mono text-amber-400">Start here</p>
           <h2 className="type-hero font-display text-content-primary">
-            Start a Reaction
+            Start a project
           </h2>
           <p className="type-body max-w-xl text-content-secondary">
             Tell us what you are building and what is currently in the way. We reply to
-            every enquiry within two working days — with a real answer, not a calendar
-            link.
+            every enquiry within two working days, with a real answer rather than a
+            calendar link.
           </p>
         </Reveal>
         <Reveal delay={0.1} className="flex flex-col items-center gap-4">
           <MagneticButton href="/contact" label="Contact">
-            Start a reaction
+            Tell us your idea
           </MagneticButton>
           <a
             href={`mailto:${SITE.email}`}
-            className="font-mono text-xs tracking-[0.15em] text-content-tertiary uppercase transition-colors hover:text-indigo-300"
+            className="inline-flex min-h-11 items-center font-body text-sm text-content-secondary transition-colors hover:text-indigo-200"
           >
             or {SITE.email}
           </a>

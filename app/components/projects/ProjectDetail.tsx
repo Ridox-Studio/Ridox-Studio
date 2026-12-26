@@ -14,7 +14,7 @@ export function ProjectDetail({ project }: { project: Project }) {
   const isStudio = project.category === "studio";
   const accent = isStudio ? "indigo" : "amber";
   const parentHref = isStudio ? "/studio" : "/work";
-  const parentLabel = isStudio ? "Studio" : "Work";
+  const parentLabel = isStudio ? "Products" : "Work";
   const categoryLabel =
     project.category === "studio"
       ? "Studio product"
@@ -66,7 +66,7 @@ export function ProjectDetail({ project }: { project: Project }) {
         title={project.title}
         lede={project.subtitle}
       />
-      {/* The visible "back" affordance is the fixed BackTrigger; the machine
+      {/* The visible "back" affordance is in the navigation pill; the machine
           readable trail is the BreadcrumbList JSON-LD above. Two on-screen
           back links competing for the same job is one too many. */}
 
@@ -157,7 +157,7 @@ export function ProjectDetail({ project }: { project: Project }) {
                 {project.techStack.map((tech) => (
                   <li
                     key={tech}
-                    className="rounded-full border border-edge-subtle px-3 py-1 font-mono text-xs text-content-secondary"
+                    className="rounded-full border border-edge-subtle px-3 py-1 font-body text-xs text-content-secondary"
                   >
                     {tech}
                   </li>
@@ -171,10 +171,10 @@ export function ProjectDetail({ project }: { project: Project }) {
                 target="_blank"
                 rel="noreferrer noopener"
                 className={clsx(
-                  "inline-flex w-fit items-center gap-2 rounded-full border px-5 py-3 font-mono text-xs tracking-[0.15em] uppercase transition-colors",
+                  "inline-flex w-fit items-center gap-2 rounded-full border min-h-11 px-5 py-2.5 font-body text-sm font-semibold transition-colors",
                   accent === "amber"
                     ? "border-amber-400/40 text-amber-400 hover:bg-amber-400 hover:text-surface-void"
-                    : "border-indigo-300/40 text-indigo-300 hover:bg-indigo-300 hover:text-surface-void",
+                    : "border-indigo-300/60 text-indigo-200 hover:bg-indigo-300 hover:text-surface-void",
                 )}
               >
                 Visit project

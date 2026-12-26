@@ -12,11 +12,12 @@ export const TITLE_SUFFIX = ` | ${SITE.name}`;
  * The full title a page renders with. Titles are never clamped: one cut off
  * mid-sentence reads worse in a search result than one without the brand.
  * So the suffix is added only when the whole string still fits; otherwise
- * the title stands alone.
+ * the title stands alone. A title that already names the studio also stands
+ * alone, so the brand never appears twice.
  */
 export function resolveTitle(title: string): { fits: boolean; full: string } {
   const withSuffix = `${title}${TITLE_SUFFIX}`;
-  return withSuffix.length <= TITLE_LIMIT
+  return withSuffix.length <= TITLE_LIMIT && !title.includes(SITE.name)
     ? { fits: true, full: withSuffix }
     : { fits: false, full: title };
 }

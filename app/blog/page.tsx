@@ -4,12 +4,13 @@ import { Container } from "@/app/components/shared/SectionHeader";
 import { RevealGroup, RevealItem } from "@/app/components/shared/Reveal";
 import { BlogCard } from "@/app/components/blog/BlogCard";
 import { ContactSection } from "@/app/components/contact/ContactSection";
+import { PageBreadcrumb } from "@/app/components/shared/JsonLd";
 import { Footer } from "@/app/components/footer/Footer";
 import { buildPageMetadata } from "@/app/lib/metadata";
 import { getAllPosts } from "@/app/lib/blog";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Blog",
+  title: "Ridox Studio Blog",
   description:
     "Decisions from inside the build. Why RISMS never holds a school's fees, what breaks when AI-built products meet production, and what we learn shipping.",
   path: "/blog",
@@ -25,11 +26,12 @@ export default async function BlogIndexPage() {
 
   return (
     <main data-zone="indigo" className="flex w-full flex-col">
+      <PageBreadcrumb name="Blog" path="/blog" />
       <PageHeader
-        overline="The blog"
+        overline="Blog"
         accent="indigo"
-        title="Decisions, not adjectives"
-        lede="What we actually found in the code, and the reasoning behind the calls we made — written down so the next person does not have to relearn it."
+        title="Ridox Studio blog"
+        lede="Decisions, not adjectives. What we found in the code, and the reasoning behind the calls we made, written down so the next person does not have to relearn it."
       />
 
       <Container className="gap-12 pb-24">

@@ -50,9 +50,9 @@ const pad = (value: number) => String(value).padStart(2, "0");
 
 const CANVAS_META = [
   { label: "Established", value: String(SITE.founded) },
-  { label: "Capabilities", value: pad(SERVICES.length) },
+  { label: "Services", value: pad(SERVICES.length) },
   { label: "Products", value: pad(getProjectsByCategory("studio").length) },
-  { label: "Engagements", value: pad(getWorkProjects().length) },
+  { label: "Client projects", value: pad(getWorkProjects().length) },
 ];
 
 /** Section 6.2 — the opening canvas. Not a hero. */
@@ -107,7 +107,7 @@ export function OpeningCanvas() {
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.2, ease: EASING.reveal }}
         >
-          Reduction ◆ Oxidation
+          Software engineering studio ◆ Nigeria
         </m.p>
 
         {/* The visible wordmark is the two stacked blocks; the descriptive
@@ -139,13 +139,13 @@ export function OpeningCanvas() {
         </h1>
 
         <m.p
-          className="type-body max-w-xl text-content-secondary"
+          className="max-w-xl text-lg leading-relaxed text-content-primary md:text-xl"
           initial={{ opacity: 0, y: reduce ? 0 : 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: reduce ? 0.3 : 0.7, delay: 0.65, ease: EASING.reveal }}
         >
-          {SITE.tagline}. We build where opposing forces meet — frontend and backend,
-          speed and stability, design energy and engineering depth.
+          We design and build web apps, mobile apps, cloud infrastructure and AI
+          features for businesses. We also build and run products of our own.
         </m.p>
 
         {/* The hero had no path forward — a reader who did not want to scroll
@@ -176,9 +176,9 @@ export function OpeningCanvas() {
           <TransitionLink
             href="/work"
             label="Work"
-            className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.15em] text-content-secondary uppercase transition-colors hover:text-indigo-300"
+            className="inline-flex min-h-11 items-center gap-1.5 font-body text-sm font-semibold text-content-primary transition-colors hover:text-indigo-200"
           >
-            See the work
+            See our work
             <ArrowUpRight size={14} aria-hidden="true" />
           </TransitionLink>
         </m.div>

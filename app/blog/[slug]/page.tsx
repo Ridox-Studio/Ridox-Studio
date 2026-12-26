@@ -88,7 +88,7 @@ export default async function BlogPostPage({ params }: Params) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
 
-      <header className="relative flex w-full flex-col overflow-hidden pt-24 pb-10 md:pt-32 md:pb-16">
+      <header className="relative flex w-full flex-col overflow-hidden pt-32 pb-10 md:pt-36 md:pb-16">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
@@ -182,7 +182,7 @@ export default async function BlogPostPage({ params }: Params) {
             {post.tags.map((tag) => (
               <li
                 key={tag}
-                className="rounded-full border border-edge-subtle px-3 py-1 font-mono text-xs text-content-secondary"
+                className="rounded-full border border-edge-subtle px-3 py-1 font-body text-xs text-content-secondary"
               >
                 {tag}
               </li>

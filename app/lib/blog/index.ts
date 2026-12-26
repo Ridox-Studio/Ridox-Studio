@@ -20,17 +20,29 @@ function isWordPressSource(): boolean {
 }
 
 /**
+ * Posts that became pages. Hidden from every listing, whichever source is
+ * active; next.config.ts redirects their old URLs.
+ */
+const MOVED_SLUGS = new Set(["about-ridox-studio"]);
+
+/**
  * Every published post, newest first (pinned/sticky posts lead). The only
  * function every blog route calls to build a listing — see app/blog/page.tsx
  * and app/sitemap.ts.
  */
 export async function getAllPosts(): Promise<BlogPostMeta[]> {
-  return isWordPressSource() ? wordpressSource.getAllPosts() : markdownSource.getAllPosts();
+  const posts = await (isWordPressSource()
+    ? wordpressSource.getAllPosts()
+    : markdownSource.getAllPosts());
+  return posts.filter((post) => !MOVED_SLUGS.has(post.slug));
 }
 
 /** Slugs only, for generateStaticParams — app/blog/[slug]/page.tsx and its opengraph-image route. */
 export async function getAllPostSlugs(): Promise<string[]> {
-  return isWordPressSource() ? wordpressSource.getAllPostSlugs() : markdownSource.getAllPostSlugs();
+  const slugs = await (isWordPressSource()
+    ? wordpressSource.getAllPostSlugs()
+    : markdownSource.getAllPostSlugs());
+  return slugs.filter((slug) => !MOVED_SLUGS.has(slug));
 }
 
 /** A single post with its compiled/rendered HTML body, or undefined if the slug doesn't exist (-> notFound()). */

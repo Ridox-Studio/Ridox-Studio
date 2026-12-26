@@ -1,8 +1,9 @@
 "use client";
 
 import { AnimatePresence, m } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { doorVariants, SLASH } from "@/app/lib/motion";
+import { hasSeenIntro, markIntroSeen } from "@/app/components/preloader/intro";
 import { Logo } from "@/app/components/shared/Logo";
 import { useMotionPrefs } from "@/app/components/providers/MotionProvider";
 import { useReducedMotion } from "@/app/hooks/useReducedMotion";
@@ -30,21 +31,25 @@ function DoorWordmark() {
 /**
  * Section 6.1 — the controlled reveal.
  *
- * Runs on every full page load. Client-side route changes never remount this
- * component, so they get the Redox Door instead, exactly as specified.
+ * Homepage only, once per visit. Someone arriving from a search result on any
+ * other page came for that page, so nothing stands in front of it.
  *
  * It renders during SSR too: the overlay must own the very first painted frame,
  * otherwise the reader sees the page before the curtain drops.
  */
+const noSubscription = () => () => {};
+
 export function Preloader() {
   const reduce = useReducedMotion();
   const { minimal } = useMotionPrefs();
   const [revealing, setRevealing] = useState(false);
   const [dismissed, setDismissed] = useState(false);
 
+  const seen = useSyncExternalStore(noSubscription, hasSeenIntro, () => false);
+
   // `minimal` is false during SSR, so the overlay is always in the initial
   // HTML; minimal-mode readers drop it on their first client render.
-  const active = !dismissed && !minimal;
+  const active = !dismissed && !minimal && !seen;
 
   // Hold the overlay until assets are loaded, but never below the minimum.
   useEffect(() => {
@@ -76,6 +81,7 @@ export function Preloader() {
   }, [active]);
 
   const dismiss = () => {
+    markIntroSeen();
     setDismissed(true);
     document.body.style.overflow = "";
     // Scroll-linked sections measured themselves while the body was locked;
@@ -165,7 +171,7 @@ export function Preloader() {
                 <button
                   type="button"
                   onClick={skip}
-                  className="absolute top-6 right-6 flex min-h-11 min-w-11 items-center rounded-sm px-3 font-mono text-xs text-surface-void underline decoration-surface-void/40 underline-offset-4"
+                  className="absolute top-6 right-6 flex min-h-11 min-w-11 items-center rounded-sm px-3 font-body text-sm font-semibold text-surface-void underline decoration-surface-void/40 underline-offset-4"
                 >
                   Skip intro →
                 </button>

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, Inter, Bitcount_Prop_Single } from "next/font/google";
 import { FOUNDER, SCHEMA_IDS, SITE } from "@/app/lib/site";
+import { INTRO_SCRIPT } from "@/app/components/preloader/intro";
 import { SiteShell } from "@/app/components/providers/SiteShell";
 import { SiteAnalytics } from "@/app/components/analytics/SiteAnalytics";
 import "./globals.css";
@@ -142,8 +143,15 @@ const siteSchema = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`}>
+    // suppressHydrationWarning: the script below adds data-intro to this tag
+    // before React hydrates.
+    <html
+      lang="en"
+      className={`${display.variable} ${body.variable} ${mono.variable}`}
+      suppressHydrationWarning
+    >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(siteSchema) }}

@@ -132,9 +132,9 @@ Headings run at `font-variation-settings: "wdth" 125` with short leading. Set at
 default width, Archivo is an ordinary grotesque and the brand disappears.
 
 ```css
-.type-hero    { clamp(3.5rem, 8vw, 7rem);   900; wdth 125; lh 0.82; ls -0.02em }
+.type-hero    { clamp(2.75rem, 8vw, 7rem);  900; wdth 125; lh 0.92; ls -0.02em }
 .type-mega    { clamp(3.25rem, 15vw, 14rem); 900; wdth 125; lh 0.78; ls -0.045em }
-.type-section { clamp(2rem, 4vw, 3.5rem);   800; wdth 118; lh 0.90; ls -0.02em }
+.type-section { clamp(2rem, 4vw, 3.5rem);   800; wdth 118; lh 1.00; ls -0.02em }
 .type-card    { 1.25rem → 1.5rem;           700; wdth 110; lh 1.10 }
 ```
 
@@ -144,10 +144,13 @@ It is a pixel/dot-matrix face. It carries small, uppercase, widely-tracked text
 and nothing else. **It never sets a heading, a paragraph, or anything longer than
 a few words.** At length it becomes unreadable and turns the brand into a costume.
 
+It also **never sets a button, a link or a menu item**. Anything a visitor has to
+read in order to act is set in Inter.
+
 ### 3.3 Rules
 
 - Headings are `text-wrap: balance`.
-- Overlines are uppercase with `0.15em` tracking, never below `10px`.
+- Overlines are uppercase with `0.15em` tracking, never below `12px`.
 - Body copy never goes below `0.9375rem` (15px).
 - One display face. Do not introduce a second for "variety".
 
@@ -277,10 +280,10 @@ When a screenshot is placed on the ground:
 - **Section rails** are `3.25rem` tall (`--rail-h`), with `bg-surface-deep/85` and
   a backdrop blur, bordered top and bottom. Pinned content offsets by that
   variable so nothing slides underneath.
-- **Fixed controls** — the menu trigger and the back control — share one
-  treatment: `border-2`, `bg-surface-card/80`, `backdrop-blur-md`, rounded
-  `0.75rem`, inset by `max(1.5rem, safe-area-inset)`. They mirror each other
-  across the viewport and both fade out when the doors close.
+- **Fixed controls** are the navigation pill and the floating trigger. Both use
+  the `.glass` class: a translucent card surface, blur, and a light top edge,
+  with a near-solid fallback where blur is unsupported. They are one object in
+  two states, and both fade out when the doors close.
 
 ### 6.5 OG cards
 
