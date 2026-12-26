@@ -3,6 +3,7 @@
 import { useCallback, useSyncExternalStore } from "react";
 import { LazyMotion } from "framer-motion";
 import { useHasPointer } from "@/app/hooks/useMediaQuery";
+import { loadMotionFeatures } from "@/app/lib/load-motion";
 import { MOTION_MODE_KEY } from "@/app/lib/motion-mode";
 
 /**
@@ -50,8 +51,6 @@ function writeMode(mode: MotionMode) {
   }
   listeners.forEach((listener) => listener());
 }
-
-const loadMotionFeatures = () => import("@/app/lib/motion-features").then((mod) => mod.default);
 
 /**
  * Every animated element uses framer-motion's `m` components, which carry no

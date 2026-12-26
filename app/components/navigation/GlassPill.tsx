@@ -12,6 +12,7 @@ import {
   BUTTON_SIZE,
   PILL_FLIGHT_SECONDS,
 } from "@/app/components/navigation/FloatingTrigger";
+import { QUICK_MENU_ID, QuickMenu } from "@/app/components/navigation/QuickMenu";
 import { TransitionLink } from "@/app/components/transitions/TransitionLink";
 import { useTransition } from "@/app/components/transitions/TransitionContext";
 import { useHydrated } from "@/app/hooks/useHydrated";
@@ -91,6 +92,7 @@ export function GlassPill({
   onToggle,
   onNavigate,
   targetRef,
+  quickMenuRef,
 }: {
   docked: boolean;
   /** Sideways phones only: slid off the top while the reader scrolls down. */
@@ -100,6 +102,8 @@ export function GlassPill({
   onNavigate: () => void;
   /** The floating trigger: where the pill flies to when the reader scrolls. */
   targetRef: RefObject<HTMLButtonElement | null>;
+  /** Set while the quick menu is standing in for the full-screen one. */
+  quickMenuRef: RefObject<HTMLElement | null> | null;
 }) {
   const pathname = usePathname();
   const reduce = useReducedMotion();
@@ -164,7 +168,7 @@ export function GlassPill({
   return (
     <header
       className={clsx(
-        "pointer-events-none fixed inset-x-0 top-[max(1rem,env(safe-area-inset-top))] z-[45] flex justify-center px-4 transition-[opacity,translate] duration-300 ease-out motion-reduce:transition-opacity",
+        "group pointer-events-none fixed inset-x-0 top-[max(1rem,env(safe-area-inset-top))] z-[45] flex justify-center px-4 transition-[opacity,translate] duration-300 ease-out motion-reduce:transition-opacity",
         covered && "opacity-0",
         // Keyboard focus brings it back, so a link is never focused off screen.
         tucked && "-translate-y-[calc(100%+3rem)] has-[:focus-visible]:translate-y-0",
@@ -239,20 +243,36 @@ export function GlassPill({
 
             <button
               type="button"
-              onClick={onToggle}
-              aria-expanded={expanded}
+              // The browser runs the quick menu itself, aria-expanded included.
+              {...(quickMenuRef
+                ? { popoverTarget: QUICK_MENU_ID }
+                : { onClick: onToggle, "aria-expanded": expanded })}
               className="ms-auto flex h-11 items-center gap-2 rounded-full bg-content-primary/10 px-4 font-body text-sm font-semibold text-content-primary md:hidden"
             >
-              {expanded ? "Close" : "Menu"}
-              {expanded ? (
-                <X size={16} aria-hidden="true" />
-              ) : (
+              {/* Both are here so CSS can swap them without JavaScript. */}
+              <span
+                className={clsx(
+                  "items-center gap-2",
+                  expanded ? "hidden" : "flex group-has-[:popover-open]:hidden",
+                )}
+              >
+                Menu
                 <Menu size={16} aria-hidden="true" />
-              )}
+              </span>
+              <span
+                className={clsx(
+                  "items-center gap-2",
+                  expanded ? "flex" : "hidden group-has-[:popover-open]:flex",
+                )}
+              >
+                Close
+                <X size={16} aria-hidden="true" />
+              </span>
             </button>
           </div>
         </m.nav>
       </div>
+      {quickMenuRef && <QuickMenu ref={quickMenuRef} />}
     </header>
   );
 }

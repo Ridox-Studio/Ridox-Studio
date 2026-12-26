@@ -273,6 +273,8 @@ One navigation in two states:
 - **On phones** there is no floating trigger: it covered content. The pill
   stays at the top all the time. Held sideways the screen is too short for
   that, so it slides away on scrolling down and returns on scrolling up.
+- **Before scripts load**, the Menu button opens a plain list of links (a native
+  popover). The full-screen menu takes over once it has arrived.
 
 The trigger opens the **full-screen overlay menu**, split along the logo's
 diagonal: amber tint on the left, indigo on the right, links staggered down the
