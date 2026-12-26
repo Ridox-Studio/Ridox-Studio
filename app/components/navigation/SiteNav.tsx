@@ -5,7 +5,7 @@ import { AnimatePresence } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { FloatingTrigger } from "@/app/components/navigation/FloatingTrigger";
 import { GlassPill } from "@/app/components/navigation/GlassPill";
-import { useHasRoom } from "@/app/hooks/useMediaQuery";
+import { useHasRoom, useIsShort } from "@/app/hooks/useMediaQuery";
 import { useTransition } from "@/app/components/transitions/TransitionContext";
 
 /**
@@ -73,11 +73,14 @@ function useScrollingDown(): boolean {
  * pill with the links written out; once the reader scrolls, the pill shrinks
  * and flies to the floating trigger, wherever they last parked it.
  *
- * Phones: only the pill. A floating button covers content on a narrow screen,
- * so the pill slides away while reading down and returns on scrolling up.
+ * Phones: only the pill, always on screen, so the menu is one tap away. A
+ * floating button covers content on a narrow screen. Held sideways a phone is
+ * too short to spare the space, so there the pill slides away while reading
+ * down and returns on scrolling up.
  */
 export function SiteNav() {
   const hasRoom = useHasRoom();
+  const short = useIsShort();
   const atTop = useDocked();
   const scrollingDown = useScrollingDown();
   const docked = !hasRoom || atTop;
@@ -109,7 +112,7 @@ export function SiteNav() {
     <>
       <GlassPill
         docked={docked}
-        tucked={!hasRoom && scrollingDown && !expanded}
+        tucked={short && scrollingDown && !expanded}
         expanded={expanded}
         onToggle={toggle}
         onNavigate={dismiss}

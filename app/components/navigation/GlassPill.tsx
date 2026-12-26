@@ -93,7 +93,7 @@ export function GlassPill({
   targetRef,
 }: {
   docked: boolean;
-  /** Phones only: slid off the top while the reader scrolls down. */
+  /** Sideways phones only: slid off the top while the reader scrolls down. */
   tucked: boolean;
   expanded: boolean;
   onToggle: () => void;

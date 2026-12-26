@@ -271,7 +271,8 @@ One navigation in two states:
   floating trigger, wherever the reader last parked it (bottom right by
   default). Back at the top, it returns.
 - **On phones** there is no floating trigger: it covered content. The pill
-  slides away on scrolling down and returns on scrolling up.
+  stays at the top all the time. Held sideways the screen is too short for
+  that, so it slides away on scrolling down and returns on scrolling up.
 
 The trigger opens the **full-screen overlay menu**, split along the logo's
 diagonal: amber tint on the left, indigo on the right, links staggered down the
@@ -748,7 +749,7 @@ Every signature interaction must feel **equally intentional** on mobile. This is
 
 | Aspect | Desktop | Mobile |
 |---|---|---|
-| Trigger position | Bottom-right corner | None: the pill returns on scrolling up |
+| Trigger position | Bottom-right corner | None: the pill stays at the top |
 | Trigger size | ~40px | None |
 | Tap behavior | Click → overlay | Tap → same full-screen overlay |
 | Overlay layout | Diagonal split with links along the diagonal | **Full-screen vertical stack** — the diagonal Amber/Indigo tint background stays, but links are stacked vertically centered with large tap targets (`py-4` per link, `text-2xl`). The diagonal slash is rendered as a decorative background element, not a functional divider |

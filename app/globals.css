@@ -298,6 +298,14 @@ html[data-motion="minimal"] #ridox-preloader {
   }
 }
 
+/* The navigation pill is always on screen on a phone (see SiteNav). Keeps a
+   form field or link that receives focus from being scrolled underneath it. */
+@media not all and (min-width: 48rem) {
+  html {
+    scroll-padding-top: 6rem;
+  }
+}
+
 /* Homepage headline. Each line sets its own distance, duration and delay. */
 .hero-rise {
   animation: hero-rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
