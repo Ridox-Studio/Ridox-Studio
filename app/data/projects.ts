@@ -38,65 +38,12 @@ export interface Project {
   featured?: boolean;
 }
 
+/**
+ * Order matters: every list on the site (homepage, /studio, /work, /about)
+ * shows projects in this order, strongest first. Live products lead.
+ */
 export const PROJECTS: Project[] = [
   // ---------------------------------------------------------------- studio
-  {
-    slug: "cilbup",
-    category: "studio",
-    title: "Cilbup",
-    subtitle: "Anonymous messaging and tipping for creators",
-    description:
-      "Cilbup, \"public\" reversed, lets anyone send a creator an anonymous message, and attach a tip to get priority attention. Fans pay with crypto or fiat; creators earn in USD, on a platform that installs to a phone without an app store.",
-    coverImage: "/projects/cilbup.png",
-    techStack: ["Next.js", "React 19", "TypeScript", "PWA", "Prisma", "MongoDB", "Redis", "Chainrails"],
-    status: "live",
-    externalUrl: "https://www.cilbup.site",
-    year: 2026,
-    featured: true,
-    highlights: [
-      { label: "Settles in", value: "USD" },
-      { label: "Fans pay with", value: "Crypto or fiat" },
-      { label: "In development since", value: "2022" },
-    ],
-    credits: "Designed in collaboration with an external product designer.",
-    features: [
-      {
-        title: "Anonymous by construction",
-        detail:
-          "Senders are never named. A creator sees a short reference like #21e5, so there is no identity to leak, subpoena or accidentally render.",
-      },
-      {
-        title: "Tips buy attention, not access",
-        detail:
-          "Anyone can message for free. Attaching a tip moves a message up the creator's queue — the incentive is priority, not a paywall.",
-      },
-      {
-        title: "Paid in whatever, earned in USD",
-        detail:
-          "A fan tips with crypto or fiat, whichever they have. It lands as USD, because a creator in a market with an unstable currency should not watch last month's tips lose value while they wait to withdraw.",
-      },
-      {
-        title: "The processor is a detail, not a dependency",
-        detail:
-          "Providers sit behind one interface, so the default moved from Paystack to Chainrails without the tipping flow noticing. The next switch will be the same.",
-      },
-      {
-        title: "Messages are shareable assets",
-        detail:
-          "Any message can be exported as a card to post elsewhere. The best messages become the creator's own marketing, which is where new senders come from.",
-      },
-      {
-        title: "Mood, at a glance",
-        detail:
-          "The dashboard scores incoming messages positive, negative or neutral, so a creator can gauge the tone of an inbox before opening it.",
-      },
-      {
-        title: "An app without an app store",
-        detail:
-          "It installs as a PWA and reaches creators over email, WhatsApp and browser push — built for phones on Nigerian data, not for a download funnel.",
-      },
-    ],
-  },
   {
     slug: "risms",
     category: "studio",
@@ -155,6 +102,63 @@ export const PROJECTS: Project[] = [
         title: "Four surfaces, four audiences",
         detail:
           "Platform admin, institution staff, student and guardian each get their own layout and navigation — and a guardian's single login covers wards across different schools. Every institution routes on its own slug behind its own branded login, so there is no generic dashboard to land on by accident.",
+      },
+    ],
+  },
+  {
+    slug: "cilbup",
+    category: "studio",
+    title: "Cilbup",
+    subtitle: "Anonymous messaging and tipping for creators",
+    description:
+      "Cilbup, \"public\" reversed, lets anyone send a creator an anonymous message, and attach a tip to get priority attention. Fans pay with crypto or fiat; creators earn in USD, on a platform that installs to a phone without an app store.",
+    coverImage: "/projects/cilbup.png",
+    techStack: ["Next.js", "React 19", "TypeScript", "PWA", "Prisma", "MongoDB", "Redis", "Chainrails"],
+    status: "live",
+    externalUrl: "https://www.cilbup.site",
+    year: 2026,
+    featured: true,
+    highlights: [
+      { label: "Settles in", value: "USD" },
+      { label: "Fans pay with", value: "Crypto or fiat" },
+      { label: "In development since", value: "2022" },
+    ],
+    credits: "Designed in collaboration with an external product designer.",
+    features: [
+      {
+        title: "Anonymous by construction",
+        detail:
+          "Senders are never named. A creator sees a short reference like #21e5, so there is no identity to leak, subpoena or accidentally render.",
+      },
+      {
+        title: "Tips buy attention, not access",
+        detail:
+          "Anyone can message for free. Attaching a tip moves a message up the creator's queue — the incentive is priority, not a paywall.",
+      },
+      {
+        title: "Paid in whatever, earned in USD",
+        detail:
+          "A fan tips with crypto or fiat, whichever they have. It lands as USD, because a creator in a market with an unstable currency should not watch last month's tips lose value while they wait to withdraw.",
+      },
+      {
+        title: "The processor is a detail, not a dependency",
+        detail:
+          "Providers sit behind one interface, so the default moved from Paystack to Chainrails without the tipping flow noticing. The next switch will be the same.",
+      },
+      {
+        title: "Messages are shareable assets",
+        detail:
+          "Any message can be exported as a card to post elsewhere. The best messages become the creator's own marketing, which is where new senders come from.",
+      },
+      {
+        title: "Mood, at a glance",
+        detail:
+          "The dashboard scores incoming messages positive, negative or neutral, so a creator can gauge the tone of an inbox before opening it.",
+      },
+      {
+        title: "An app without an app store",
+        detail:
+          "It installs as a PWA and reaches creators over email, WhatsApp and browser push — built for phones on Nigerian data, not for a download funnel.",
       },
     ],
   },

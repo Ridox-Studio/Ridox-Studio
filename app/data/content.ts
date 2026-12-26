@@ -30,7 +30,7 @@ export const SERVICES: Service[] = [
       "Performance and Core Web Vitals work",
       "Legacy platform migration",
     ],
-    relatedSlugs: ["netcart", "risms", "cilbup"],
+    relatedSlugs: ["risms", "netcart", "cilbup"],
     accent: "amber",
   },
   {
