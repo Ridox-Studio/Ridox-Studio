@@ -8,7 +8,7 @@ export default function Image() {
   return renderOgImage({
     overline: "Client work",
     title: "Our client work",
-    subtitle: "Projects we built, and teams we advised.",
+    subtitle: "Software we built for clients.",
     cta: "Read the case studies",
     accent: "indigo",
   });

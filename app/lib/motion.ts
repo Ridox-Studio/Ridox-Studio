@@ -74,7 +74,7 @@ export function doorVariants(
 }
 
 /**
- * Section entrance — 0.8s, triggered at 20% viewport intersection (Section 11.4).
+ * Section entrance — 0.8s, triggered as it enters the viewport (Section 11.4).
  * `reduce` swaps the transform for a plain opacity fade.
  */
 export function revealVariants(reduce: boolean): Variants {

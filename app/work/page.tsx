@@ -11,7 +11,7 @@ import { buildPageMetadata } from "@/app/lib/metadata";
 export const metadata: Metadata = buildPageMetadata({
   title: "Our Client Work",
   description:
-    "Client projects from Ridox Studio: AI video tools for creators, a marketplace built end to end, and technical advice for teams with their own product.",
+    "Client projects from Ridox Studio: an AI video platform and a four-sided delivery marketplace, both built from an empty repository. See what we built.",
   path: "/work",
 });
 
@@ -25,7 +25,7 @@ export default function WorkPage() {
         overline="Client work"
         accent="indigo"
         title="Our client work"
-        lede="Commissioned builds and advisory engagements. Not every useful piece of work is a six-month contract, so the short ones are here too."
+        lede="Software we built for clients, from the first commit to a working product."
       />
       <Container className="pb-24">
         <ProjectGallery projects={projects} />

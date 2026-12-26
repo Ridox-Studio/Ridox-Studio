@@ -98,7 +98,7 @@ export const SERVICES: Service[] = [
       "Team structure and delivery process",
       "Fractional technical leadership",
     ],
-    relatedSlugs: ["cy-udida-portfolio"],
+    relatedSlugs: [],
     accent: "amber",
   },
   {
@@ -115,7 +115,7 @@ export const SERVICES: Service[] = [
       "Deployment, environments and CI setup",
       "Pair sessions and code review for founders and small teams",
     ],
-    relatedSlugs: ["cy-academy"],
+    relatedSlugs: [],
     accent: "indigo",
   },
 ];

@@ -217,10 +217,10 @@ export const PROJECTS: Project[] = [
     category: "client",
     title: "Bolblar",
     metaDescription:
-      "AI tools for video creators: cut Shorts from long videos, score a YouTube channel and plan the week. A Next.js app with a Rust video renderer.",
-    subtitle: "AI tools for creators, from first cut to channel growth",
+      "An AI video platform for creators. We built the web app, the credit billing and the Rust service that renders the videos, then handed it to the client.",
+    subtitle: "An AI video platform, built from the first commit and handed over",
     description:
-      "Creators paste in a long video and get captioned Shorts back, then see what is working on their YouTube channel and what to do next. We built it from the first commit: the web app, the credit billing, and the separate Rust service that renders the video.",
+      "Creators bring clips, a script or one long video and get finished vertical videos back. We built it from the first commit: the editors, teams, credit billing, and the separate Rust service that renders the video. The client runs it now and keeps adding to it.",
     coverImage: "/projects/bolblar.png",
     techStack: [
       "Next.js 16",
@@ -237,26 +237,26 @@ export const PROJECTS: Project[] = [
     year: 2026,
     featured: true,
     highlights: [
-      { label: "What it does", value: "Make · Grow · Sell" },
+      { label: "Engagement", value: "Built and handed over" },
       { label: "Services", value: "Web app · Rust render worker" },
       { label: "Pricing model", value: "Credits and plans" },
     ],
-    credits: "The client contributes to the code alongside us.",
+    credits: "We built and handed over the platform in November 2026. The client has added new tools on top of it since, so the live site shows more than the work described here.",
     features: [
       {
         title: "One long video in, several Shorts out",
         detail:
-          "It listens to the whole video, picks and scores the strongest moments, and cuts each one with its own headline and captions. The crop follows the speaker's face, and splits the frame when there are two.",
+          "It listens to the whole video, picks and scores the strongest moments, and cuts each one with its own headline and captions.",
       },
       {
-        title: "A channel score that explains itself",
+        title: "The preview is the video",
         detail:
-          "Trust Score measures a connected YouTube channel on up to six things, from upload consistency to growth. A measure it cannot read is left out and the page says so, instead of quietly counting as zero.",
+          "Each format is saved as data, not as a one-off editor. The live preview and the final render read the same data, so what a creator sees while editing is what they download.",
       },
       {
-        title: "Three moves a week, not a wall of charts",
+        title: "Teams, roles and shared credits",
         detail:
-          "Growth Pilot turns the channel's own numbers into at most three jobs for the week. Each comes with the reason behind it and a button to the tool that does it.",
+          "Every project, file and credit belongs to a workspace, personal or team. Owners invite people by email, choose what each one can do, and can hand the whole workspace over.",
       },
       {
         title: "A failed job costs nothing",
@@ -334,41 +334,6 @@ export const PROJECTS: Project[] = [
       },
     ],
   },
-
-  // ------------------------------------------------------------ consulting
-  {
-    slug: "cy-academy",
-    category: "consulting",
-    title: "CY Academy",
-    metaDescription:
-      "The client built the platform with AI assistance. We advised on project setup, connected transactional email, and walked them through course uploads.",
-    subtitle: "Technical direction for an AI-built course platform",
-    description:
-      "The client built the platform themselves with AI assistance. We advised on how to structure and set up the project, connected a working transactional email service, and walked them through the course upload workflow and the operational pieces that AI-generated scaffolding leaves out.",
-    coverImage: "/projects/cy-academy.png",
-    techStack: ["Architecture review", "Email deliverability", "Content workflow"],
-    status: "live",
-    externalUrl: "https://cyacademy.xyz",
-    year: 2026,
-    highlights: [
-      { label: "Engagement", value: "Advisory" },
-      { label: "Built by", value: "The client" },
-    ],
-  },
-  {
-    slug: "cy-udida-portfolio",
-    category: "consulting",
-    title: "CY Udida",
-    subtitle: "Portfolio site review and setup direction",
-    description:
-      "A personal portfolio for the same client. We reviewed the build and gave direction on setup and deployment. A small engagement, included because not every useful piece of work is a six-month contract.",
-    coverImage: "/projects/cy-udida-portfolio.png",
-    techStack: ["Review", "Deployment"],
-    status: "live",
-    externalUrl: "https://cyudida.com",
-    year: 2026,
-    highlights: [{ label: "Engagement", value: "Advisory" }],
-  },
 ];
 
 export function getAllProjects(): Project[] {
@@ -379,7 +344,7 @@ export function getProjectsByCategory(category: Project["category"]): Project[] 
   return PROJECTS.filter((project) => project.category === category);
 }
 
-/** Everything shown under /work — commissioned builds and advisory engagements. */
+/** Everything shown under /work: commissioned builds, plus any advisory work we list. */
 export function getWorkProjects(): Project[] {
   return PROJECTS.filter(
     (project) => project.category === "client" || project.category === "consulting",
