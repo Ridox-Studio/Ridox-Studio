@@ -37,8 +37,11 @@ export const SLASH = {
  * Unit direction of the slash edge, used to slide the two closed halves past
  * each other *along* their shared edge. Moving along the edge keeps the seal
  * intact; moving across it would crack the door open mid-load.
+ *
+ * In percentages of the box, like SLASH: the edge runs 24% across for 100%
+ * down, so x must be 0.24 of y.
  */
-export const SLASH_AXIS = { x: -0.36, y: 0.93 } as const;
+export const SLASH_AXIS = { x: -0.2232, y: 0.93 } as const;
 
 /**
  * The Redox Door choreography, shared by the page transition and the initial
@@ -69,21 +72,6 @@ export function doorVariants(
       x: [0, 10 * SLASH_AXIS.x * direction, 0, -10 * SLASH_AXIS.x * direction, 0],
       y: [0, 10 * SLASH_AXIS.y * direction, 0, -10 * SLASH_AXIS.y * direction, 0],
       transition: { duration: 1.6, ease: "easeInOut", repeat: Infinity },
-    },
-  };
-}
-
-/**
- * Section entrance — 0.8s, triggered as it enters the viewport (Section 11.4).
- * `reduce` swaps the transform for a plain opacity fade.
- */
-export function revealVariants(reduce: boolean): Variants {
-  return {
-    hidden: { opacity: 0, y: reduce ? 0 : 32 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: reduce ? 0.3 : 0.8, ease: EASING.reveal },
     },
   };
 }

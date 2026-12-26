@@ -1,14 +1,8 @@
 "use client";
 
-import { AnimatePresence, m } from "framer-motion";
-import { useEffect, useState, useSyncExternalStore } from "react";
-import { doorVariants, SLASH } from "@/app/lib/motion";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { SLASH } from "@/app/lib/motion";
 import { hasSeenIntro, markIntroSeen } from "@/app/components/preloader/intro";
-import { Logo } from "@/app/components/shared/Logo";
-import { useMotionPrefs } from "@/app/components/providers/MotionProvider";
-import { useReducedMotion } from "@/app/hooks/useReducedMotion";
-
-const MINIMUM_VISIBLE_MS = 1600;
 
 /**
  * The wordmark painted on the closed door. Rendered once inside EACH half at
@@ -28,6 +22,8 @@ function DoorWordmark() {
   );
 }
 
+const noSubscription = () => () => {};
+
 /**
  * Section 6.1 — the controlled reveal.
  *
@@ -36,150 +32,79 @@ function DoorWordmark() {
  *
  * It renders during SSR too: the overlay must own the very first painted frame,
  * otherwise the reader sees the page before the curtain drops.
+ *
+ * The whole sequence is CSS (globals.css, "Intro"), so it starts with the first
+ * paint and always ends on time. It used to wait for every script and image,
+ * which held readers on slow connections behind it indefinitely. React only
+ * records that it played, and lets the reader skip it. Reduced motion and
+ * minimal mode never show it.
  */
-const noSubscription = () => () => {};
-
 export function Preloader() {
-  const reduce = useReducedMotion();
-  const { minimal } = useMotionPrefs();
-  const [revealing, setRevealing] = useState(false);
-  const [dismissed, setDismissed] = useState(false);
-
+  const ref = useRef<HTMLDivElement>(null);
+  const [skipped, setSkipped] = useState(false);
   const seen = useSyncExternalStore(noSubscription, hasSeenIntro, () => false);
+  const active = !skipped && !seen;
 
-  // `minimal` is false during SSR, so the overlay is always in the initial
-  // HTML; minimal-mode readers drop it on their first client render.
-  const active = !dismissed && !minimal && !seen;
-
-  // Hold the overlay until assets are loaded, but never below the minimum.
+  // The scripts can arrive after the curtain has already gone.
   useEffect(() => {
-    if (!active) return;
-
-    document.body.style.overflow = "hidden";
-    const start = performance.now();
-    let timer = 0;
-
-    const finish = () => {
-      const elapsed = performance.now() - start;
-      timer = window.setTimeout(
-        () => setRevealing(true),
-        Math.max(0, MINIMUM_VISIBLE_MS - elapsed),
-      );
-    };
-
-    if (document.readyState === "complete") {
-      finish();
-    } else {
-      window.addEventListener("load", finish, { once: true });
-    }
-
-    return () => {
-      window.clearTimeout(timer);
-      document.body.style.overflow = "";
-      window.removeEventListener("load", finish);
-    };
-  }, [active]);
-
-  const dismiss = () => {
-    markIntroSeen();
-    setDismissed(true);
-    document.body.style.overflow = "";
-    // Scroll-linked sections measured themselves while the body was locked;
-    // a resize tells Framer Motion to re-measure now the page can move.
-    window.dispatchEvent(new Event("resize"));
-  };
-
-  // Skipping the intro skips the intro — nothing more. Turning motion off
-  // site-wide is a separate, explicitly labelled choice in the footer.
-  const skip = () => dismiss();
+    const node = ref.current;
+    if (node && getComputedStyle(node).visibility === "hidden") markIntroSeen();
+  }, []);
 
   if (!active) return null;
 
   return (
-    <>
-      {/* Without JavaScript the reveal can never run, so never draw the curtain. */}
-      <noscript>
-        <style>{`#ridox-preloader { display: none !important; }`}</style>
-      </noscript>
+    // data-nosnippet keeps the loader copy out of Google's result snippets,
+    // since this overlay is the first text in the server-rendered HTML.
+    <div
+      ref={ref}
+      id="ridox-preloader"
+      data-nosnippet
+      className="fixed inset-0 z-[60] touch-none overflow-hidden"
+      onAnimationEnd={(event) => {
+        if (event.animationName === "intro-gone") markIntroSeen();
+      }}
+    >
+      {/* The initial load is the Redox Door already shut: the same two
+          halves, holding the sliding duality, then parting on reveal.
+          Larger than the screen by more than they slide, so the page never
+          shows at the edges. */}
+      <div
+        className="intro-half absolute inset-[-12%] bg-amber-400 [--intro-side:1]"
+        style={{ clipPath: SLASH.amberHalf }}
+      >
+        <DoorWordmark />
+      </div>
+      <div
+        className="intro-half absolute inset-[-12%] bg-indigo-300 [--intro-side:-1]"
+        style={{ clipPath: SLASH.indigoHalf }}
+      >
+        <DoorWordmark />
+      </div>
 
-      {reduce ? (
-        // Reduced motion — static mark, plain fade out.
-        <AnimatePresence onExitComplete={dismiss}>
-          {!revealing && (
-            <m.div
-              key="preloader-reduced"
-              id="ridox-preloader"
-              data-nosnippet
-              className="fixed inset-0 z-[60] flex items-center justify-center bg-surface-void"
-              initial={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.3 }}
-            >
-              <Logo size={80} />
-            </m.div>
-          )}
-        </AnimatePresence>
-      ) : (
-        // data-nosnippet keeps the loader copy out of Google's result snippets,
-        // since this overlay is the first text in the server-rendered HTML.
-        <div id="ridox-preloader" data-nosnippet className="fixed inset-0 z-[60]">
-          {/* The initial load is the Redox Door already shut: the same two
-              halves, holding the sliding duality, then parting on reveal. */}
-          <m.div
-            className="absolute inset-0 bg-amber-400"
-            style={{ clipPath: SLASH.amberHalf }}
-            variants={doorVariants(1, 0.6, 1.2)}
-            initial="closed"
-            animate={revealing ? "offscreen" : "duality"}
-            onAnimationComplete={(definition) => {
-              if (definition === "offscreen") dismiss();
-            }}
-          >
-            <DoorWordmark />
-          </m.div>
-          <m.div
-            className="absolute inset-0 bg-indigo-300"
-            style={{ clipPath: SLASH.indigoHalf }}
-            variants={doorVariants(-1, 0.6, 1.2)}
-            initial="closed"
-            animate={revealing ? "offscreen" : "duality"}
-          >
-            <DoorWordmark />
-          </m.div>
+      {/* No logo mark here — the two halves ARE the mark at viewport scale,
+          so a second one just competes with them. */}
+      <div className="intro-chrome absolute inset-0">
+        <p className="absolute bottom-8 left-1/2 -translate-x-1/2 font-mono text-[0.6875rem] text-surface-void md:left-8 md:translate-x-0">
+          Initializing Redox Engine
+          <span aria-hidden="true" className="intro-cursor">
+            _
+          </span>
+        </p>
 
-          <AnimatePresence>
-            {!revealing && (
-              <m.div
-                key="preloader-chrome"
-                className="absolute inset-0 flex items-center justify-center"
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.3 }}
-              >
-                {/* No logo mark here — the two halves ARE the mark at
-                    viewport scale, so a second one just competes with them. */}
-                <p className="absolute bottom-8 left-1/2 -translate-x-1/2 font-mono text-[0.6875rem] text-surface-void md:left-8 md:translate-x-0">
-                  Initializing Redox Engine
-                  <m.span
-                    aria-hidden="true"
-                    animate={{ opacity: [1, 0] }}
-                    transition={{ duration: 0.8, repeat: Infinity, ease: "linear" }}
-                  >
-                    _
-                  </m.span>
-                </p>
-
-                <button
-                  type="button"
-                  onClick={skip}
-                  className="absolute top-6 right-6 flex min-h-11 min-w-11 items-center rounded-sm px-3 font-body text-sm font-semibold text-surface-void underline decoration-surface-void/40 underline-offset-4"
-                >
-                  Skip intro →
-                </button>
-              </m.div>
-            )}
-          </AnimatePresence>
-        </div>
-      )}
-    </>
+        {/* Skipping the intro skips the intro — nothing more. Turning motion
+            off site-wide is a separate, labelled choice in the footer. */}
+        <button
+          type="button"
+          onClick={() => {
+            markIntroSeen();
+            setSkipped(true);
+          }}
+          className="absolute top-6 right-6 flex min-h-11 min-w-11 items-center rounded-sm px-3 font-body text-sm font-semibold text-surface-void underline decoration-surface-void/40 underline-offset-4"
+        >
+          Skip intro →
+        </button>
+      </div>
+    </div>
   );
 }

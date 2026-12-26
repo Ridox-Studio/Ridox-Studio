@@ -143,7 +143,7 @@ const siteSchema = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    // suppressHydrationWarning: the script below adds data-intro to this tag
+    // suppressHydrationWarning: the script below adds data attributes to this tag
     // before React hydrates.
     <html
       lang="en"

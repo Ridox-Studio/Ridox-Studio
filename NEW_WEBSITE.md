@@ -306,6 +306,10 @@ As the user scrolls through sections, the floating logo mark's border color shif
 
 ### 6.1 Preloader → Reveal Sequence
 
+> **Changed December 2026.** The intro is CSS, timed from first paint: 1.6s
+> held, 1.2s parting, gone at 2.8s. It no longer waits for assets, which held
+> readers on slow connections behind it. Reduced motion skips it.
+
 The site does NOT just load and show content. It performs a **controlled reveal**:
 
 **Phase 1 — Preloader Modal (Full Screen)**
@@ -684,7 +688,7 @@ export const EASING = {
 - **Velocity marquee:** Continuous, speed = `scrollVelocity * 0.05`
 - **Project card stack:** Each card transition spans `33vh` of scroll distance
 - **Horizontal scroll mapping:** 1px vertical scroll = 1px horizontal translation
-- **Section entrance reveals:** 0.8s duration, triggered at 20% viewport intersection
+- **Section entrance reveals:** 0.8s duration, triggered as the section's top edge enters the viewport. Content is visible in the server HTML; only sections below the first screen are hidden, and only once scripts run
 
 ---
 
