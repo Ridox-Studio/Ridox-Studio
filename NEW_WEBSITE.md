@@ -285,7 +285,7 @@ Work       /work
 Products   /studio      (the label changed, the URL did not)
 About      /about
 Blog       /blog
-Contact    /contact     (filled, the one call to action)
+Contact    /contact     (the pill shows it as a filled "Start a project" button)
 ```
 
 Six items maximum: that is what the pill holds at 768px. No dropdowns, no

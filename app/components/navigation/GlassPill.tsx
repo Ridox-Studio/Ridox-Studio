@@ -17,6 +17,12 @@ import { useTransition } from "@/app/components/transitions/TransitionContext";
 import { useHydrated } from "@/app/hooks/useHydrated";
 import { useReducedMotion } from "@/app/hooks/useReducedMotion";
 
+/**
+ * The pill's button asks for the action. Everywhere else (footer, full menu,
+ * page title) the same page is called "Contact", which is what people search.
+ */
+const CTA_LABEL = "Start a project";
+
 const PAGES = [{ label: "Home", href: "/" }, ...NAV_ITEMS, ...FOOTER_ITEMS];
 
 /** "/work/netcart" -> "/work", "/work" -> "/". Always somewhere real. */
@@ -211,7 +217,7 @@ export function GlassPill({
                       onNavigate={onNavigate}
                       aria-current={active ? "page" : undefined}
                       className={clsx(
-                        "flex h-11 items-center rounded-full px-4 font-body text-sm font-medium transition-colors",
+                        "flex h-11 items-center rounded-full px-4 font-body text-sm font-medium whitespace-nowrap transition-colors",
                         contact
                           ? "bg-amber-400 font-semibold text-surface-void hover:bg-amber-300"
                           : active
@@ -219,7 +225,7 @@ export function GlassPill({
                             : "text-content-primary hover:bg-content-primary/10",
                       )}
                     >
-                      {item.label}
+                      {contact ? CTA_LABEL : item.label}
                     </TransitionLink>
                   </li>
                 );
