@@ -488,13 +488,13 @@ OPENING CANVAS (Full viewport — replaces hero)
 │
 VELOCITY MARQUEE STRIP #1
 │
-WORK PREVIEW — 3 Featured Client Projects (Stacked Folder Deck)
-│   "View All Work →" link triggers Redox Door transition to /work
+PRODUCTS PREVIEW — our own products, strongest first (RISMS leads)
+│   "See our products →" link triggers Redox Door transition to /studio
 │
 VELOCITY MARQUEE STRIP #2
 │
-STUDIO PREVIEW — 2 Featured Internal Products
-│   "Explore Studio →" link triggers Redox Door transition to /studio
+CLIENT WORK PREVIEW — recent client projects
+│   "View all work →" link triggers Redox Door transition to /work
 │
 HORIZONTAL SCROLL — Services and Capabilities
 │   Panel 1: Web Applications and Platforms
