@@ -46,6 +46,38 @@ export default async function HomePage() {
 
       <VelocityMarquee top={MARQUEE_LINES.first} bottom={MARQUEE_LINES.second} />
 
+      <section data-zone="amber" className="flex w-full flex-col gap-8 py-8">
+        <Container>
+          <Reveal>
+            <SectionHeader
+              overline="Our products"
+              accent="amber"
+              title="Products we build and run ourselves"
+              lede="These are ours. Building and running them is how we know what we are selling."
+              action={
+                <ArrowLink href="/studio" label="Studio">
+                  See our products
+                </ArrowLink>
+              }
+            />
+          </Reveal>
+        </Container>
+        <SectionRail
+          overline="Our products"
+          title="Products we build and run ourselves"
+          action={
+            <ArrowLink href="/studio" label="Studio" className="shrink-0">
+              All products
+            </ArrowLink>
+          }
+        />
+        <Container>
+          <ProjectDeck projects={studioWork} />
+        </Container>
+      </section>
+
+      <VelocityMarquee top={MARQUEE_LINES.second} bottom={MARQUEE_LINES.first} />
+
       <section data-zone="indigo" className="flex w-full flex-col gap-8 py-8">
         <Container>
           <Reveal>
@@ -74,38 +106,6 @@ export default async function HomePage() {
         />
         <Container>
           <ProjectDeck projects={clientWork} />
-        </Container>
-      </section>
-
-      <VelocityMarquee top={MARQUEE_LINES.second} bottom={MARQUEE_LINES.first} />
-
-      <section data-zone="amber" className="flex w-full flex-col gap-8 py-8">
-        <Container>
-          <Reveal>
-            <SectionHeader
-              overline="Our products"
-              accent="amber"
-              title="Products we build and run ourselves"
-              lede="These are ours. Building and running them is how we know what we are selling."
-              action={
-                <ArrowLink href="/studio" label="Studio">
-                  See our products
-                </ArrowLink>
-              }
-            />
-          </Reveal>
-        </Container>
-        <SectionRail
-          overline="Our products"
-          title="Products we build and run ourselves"
-          action={
-            <ArrowLink href="/studio" label="Studio" className="shrink-0">
-              All products
-            </ArrowLink>
-          }
-        />
-        <Container>
-          <ProjectDeck projects={studioWork} />
         </Container>
       </section>
 
