@@ -7,8 +7,8 @@ export const contentType = OG_CONTENT_TYPE;
 export default function Image() {
   return renderOgImage({
     overline: "Contact",
-    title: "Start a Reaction",
-    subtitle: "Tell us what you are building and what is in the way.",
+    title: "Contact us",
+    subtitle: "Contact us",
     // Not a repeat of the title — and not "book a call": the ask here is to
     // send a brief, which costs the reader nothing and gets us more signal.
     cta: "Send us the brief",

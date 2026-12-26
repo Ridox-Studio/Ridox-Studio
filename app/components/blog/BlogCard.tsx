@@ -80,7 +80,7 @@ export function BlogCard({
               {post.tags.slice(0, 2).map((tag) => (
                 <li
                   key={tag}
-                  className="rounded-full border border-surface-void/25 px-2 py-0.5 font-mono text-[10px] text-surface-void/80"
+                  className="rounded-full border border-surface-void/25 px-2 py-0.5 font-body text-xs text-surface-void/80"
                 >
                   {tag}
                 </li>
@@ -90,7 +90,7 @@ export function BlogCard({
             <span />
           )}
 
-          <span className="inline-flex shrink-0 items-center gap-1 font-mono text-[10px] tracking-[0.1em] text-surface-void/80 uppercase underline-offset-2 hover:underline">
+          <span className="inline-flex shrink-0 items-center gap-1 font-body text-xs font-semibold text-surface-void/80 underline-offset-2 hover:underline">
             Read post
             <ArrowUpRight size={12} aria-hidden="true" />
           </span>

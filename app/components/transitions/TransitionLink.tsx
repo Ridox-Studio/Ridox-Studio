@@ -12,6 +12,7 @@ type TransitionLinkProps = {
   label?: string;
   onNavigate?: () => void;
   "aria-label"?: string;
+  "aria-current"?: "page";
 };
 
 /**

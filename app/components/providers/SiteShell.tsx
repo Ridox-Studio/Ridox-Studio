@@ -4,9 +4,8 @@ import type { ReactNode } from "react";
 import { MotionProvider } from "@/app/components/providers/MotionProvider";
 import { TransitionProvider } from "@/app/components/transitions/TransitionContext";
 import { RedoxDoor } from "@/app/components/transitions/RedoxDoor";
-import { Preloader } from "@/app/components/preloader/Preloader";
-import { FloatingTrigger } from "@/app/components/navigation/FloatingTrigger";
-import { BackTrigger } from "@/app/components/navigation/BackTrigger";
+import { IntroGate } from "@/app/components/preloader/IntroGate";
+import { SiteNav } from "@/app/components/navigation/SiteNav";
 import { MotionModeSync } from "@/app/components/shared/MotionToggle";
 import { useSmoothScroll } from "@/app/hooks/useSmoothScroll";
 
@@ -16,7 +15,7 @@ function SmoothScroll() {
 }
 
 /**
- * The persistent chrome: smooth scroll, the preloader, the floating trigger,
+ * The persistent chrome: smooth scroll, the navigation,
  * and the Redox Door overlay. Mounted once in the root layout so the door
  * survives every route change (Section 7.6).
  */
@@ -26,10 +25,10 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <TransitionProvider>
         <MotionModeSync />
         <SmoothScroll />
-        <Preloader />
+        <IntroGate />
+        {/* Before the content so it is first in the tab order and the HTML. */}
+        <SiteNav />
         {children}
-        <BackTrigger />
-        <FloatingTrigger />
         <RedoxDoor />
       </TransitionProvider>
     </MotionProvider>

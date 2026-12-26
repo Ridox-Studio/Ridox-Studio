@@ -126,13 +126,13 @@ export function ProjectCard({
               {visibleTech.map((tech) => (
                 <li
                   key={tech}
-                  className="rounded-full border border-edge-subtle px-2 py-1 font-mono text-[10px] text-content-secondary md:px-3 md:text-xs"
+                  className="rounded-full border border-edge-subtle px-2 py-1 font-body text-xs text-content-secondary md:px-3"
                 >
                   {tech}
                 </li>
               ))}
               {hiddenTechCount > 0 && (
-                <li className="rounded-full border border-edge-subtle px-2 py-1 font-mono text-[10px] text-content-tertiary md:px-3 md:text-xs">
+                <li className="rounded-full border border-edge-subtle px-2 py-1 font-body text-xs text-content-tertiary md:px-3">
                   +{hiddenTechCount}
                 </li>
               )}
@@ -142,7 +142,7 @@ export function ProjectCard({
               href={href}
               label={project.title}
               className={clsx(
-                "inline-flex w-fit items-center gap-2 rounded-full border px-5 py-3 font-mono text-xs tracking-[0.15em] uppercase transition-colors",
+                "inline-flex w-fit items-center gap-2 rounded-full border min-h-11 px-5 py-2.5 font-body text-sm font-semibold transition-colors",
                 accent === "amber"
                   ? "border-amber-400/40 text-amber-400 hover:bg-amber-400 hover:text-surface-void"
                   : "border-indigo-300/40 text-indigo-300 hover:bg-indigo-300 hover:text-surface-void",

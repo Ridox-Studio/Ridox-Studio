@@ -38,65 +38,12 @@ export interface Project {
   featured?: boolean;
 }
 
+/**
+ * Order matters: every list on the site (homepage, /studio, /work, /about)
+ * shows projects in this order, strongest first. Live products lead.
+ */
 export const PROJECTS: Project[] = [
   // ---------------------------------------------------------------- studio
-  {
-    slug: "cilbup",
-    category: "studio",
-    title: "Cilbup",
-    subtitle: "Anonymous messaging and tipping for creators",
-    description:
-      "Cilbup, \"public\" reversed, lets anyone send a creator an anonymous message, and attach a tip to get priority attention. Fans pay with crypto or fiat; creators earn in USD, on a platform that installs to a phone without an app store.",
-    coverImage: "/projects/cilbup.png",
-    techStack: ["Next.js", "React 19", "TypeScript", "PWA", "Prisma", "MongoDB", "Redis", "Chainrails"],
-    status: "live",
-    externalUrl: "https://www.cilbup.site",
-    year: 2026,
-    featured: true,
-    highlights: [
-      { label: "Settles in", value: "USD" },
-      { label: "Fans pay with", value: "Crypto or fiat" },
-      { label: "In development since", value: "2022" },
-    ],
-    credits: "Designed in collaboration with an external product designer.",
-    features: [
-      {
-        title: "Anonymous by construction",
-        detail:
-          "Senders are never named. A creator sees a short reference like #21e5, so there is no identity to leak, subpoena or accidentally render.",
-      },
-      {
-        title: "Tips buy attention, not access",
-        detail:
-          "Anyone can message for free. Attaching a tip moves a message up the creator's queue — the incentive is priority, not a paywall.",
-      },
-      {
-        title: "Paid in whatever, earned in USD",
-        detail:
-          "A fan tips with crypto or fiat, whichever they have. It lands as USD, because a creator in a market with an unstable currency should not watch last month's tips lose value while they wait to withdraw.",
-      },
-      {
-        title: "The processor is a detail, not a dependency",
-        detail:
-          "Providers sit behind one interface, so the default moved from Paystack to Chainrails without the tipping flow noticing. The next switch will be the same.",
-      },
-      {
-        title: "Messages are shareable assets",
-        detail:
-          "Any message can be exported as a card to post elsewhere. The best messages become the creator's own marketing, which is where new senders come from.",
-      },
-      {
-        title: "Mood, at a glance",
-        detail:
-          "The dashboard scores incoming messages positive, negative or neutral, so a creator can gauge the tone of an inbox before opening it.",
-      },
-      {
-        title: "An app without an app store",
-        detail:
-          "It installs as a PWA and reaches creators over email, WhatsApp and browser push — built for phones on Nigerian data, not for a download funnel.",
-      },
-    ],
-  },
   {
     slug: "risms",
     category: "studio",
@@ -159,6 +106,63 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
+    slug: "cilbup",
+    category: "studio",
+    title: "Cilbup",
+    subtitle: "Anonymous messaging and tipping for creators",
+    description:
+      "Cilbup, \"public\" reversed, lets anyone send a creator an anonymous message, and attach a tip to get priority attention. Fans pay with crypto or fiat; creators earn in USD, on a platform that installs to a phone without an app store.",
+    coverImage: "/projects/cilbup.png",
+    techStack: ["Next.js", "React 19", "TypeScript", "PWA", "Prisma", "MongoDB", "Redis", "Chainrails"],
+    status: "live",
+    externalUrl: "https://www.cilbup.site",
+    year: 2026,
+    featured: true,
+    highlights: [
+      { label: "Settles in", value: "USD" },
+      { label: "Fans pay with", value: "Crypto or fiat" },
+      { label: "In development since", value: "2022" },
+    ],
+    credits: "Designed in collaboration with an external product designer.",
+    features: [
+      {
+        title: "Anonymous by construction",
+        detail:
+          "Senders are never named. A creator sees a short reference like #21e5, so there is no identity to leak, subpoena or accidentally render.",
+      },
+      {
+        title: "Tips buy attention, not access",
+        detail:
+          "Anyone can message for free. Attaching a tip moves a message up the creator's queue — the incentive is priority, not a paywall.",
+      },
+      {
+        title: "Paid in whatever, earned in USD",
+        detail:
+          "A fan tips with crypto or fiat, whichever they have. It lands as USD, because a creator in a market with an unstable currency should not watch last month's tips lose value while they wait to withdraw.",
+      },
+      {
+        title: "The processor is a detail, not a dependency",
+        detail:
+          "Providers sit behind one interface, so the default moved from Paystack to Chainrails without the tipping flow noticing. The next switch will be the same.",
+      },
+      {
+        title: "Messages are shareable assets",
+        detail:
+          "Any message can be exported as a card to post elsewhere. The best messages become the creator's own marketing, which is where new senders come from.",
+      },
+      {
+        title: "Mood, at a glance",
+        detail:
+          "The dashboard scores incoming messages positive, negative or neutral, so a creator can gauge the tone of an inbox before opening it.",
+      },
+      {
+        title: "An app without an app store",
+        detail:
+          "It installs as a PWA and reaches creators over email, WhatsApp and browser push — built for phones on Nigerian data, not for a download funnel.",
+      },
+    ],
+  },
+  {
     slug: "resurgee",
     category: "studio",
     title: "Resurgee",
@@ -208,6 +212,68 @@ export const PROJECTS: Project[] = [
   },
 
   // ---------------------------------------------------------------- client
+  {
+    slug: "bolblar",
+    category: "client",
+    title: "Bolblar",
+    metaDescription:
+      "An AI video platform for creators. We built the web app, the credit billing and the Rust service that renders the videos.",
+    subtitle: "AI video tools for creators, built end to end",
+    description:
+      "Creators bring clips, a script or one long video and get finished vertical videos back. We built the whole platform: the editors, teams, credit billing, and the Rust service that renders the video.",
+    coverImage: "/projects/bolblar.png",
+    techStack: [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Rust",
+      "FFmpeg",
+      "Remotion",
+      "PostgreSQL",
+      "Redis",
+    ],
+    status: "live",
+    externalUrl: "https://bolblar.com",
+    year: 2026,
+    featured: true,
+    highlights: [
+      { label: "Status", value: "Delivered" },
+      { label: "Services", value: "Web app · Rust render worker" },
+      { label: "Pricing model", value: "Credits and plans" },
+    ],
+    features: [
+      {
+        title: "One long video in, several Shorts out",
+        detail:
+          "It listens to the whole video, picks and scores the strongest moments, and cuts each one with its own headline and captions.",
+      },
+      {
+        title: "The preview is the video",
+        detail:
+          "Each format is saved as data, not as a one-off editor. The live preview and the final render read the same data, so what a creator sees while editing is what they download.",
+      },
+      {
+        title: "Teams, roles and shared credits",
+        detail:
+          "Every project, file and credit belongs to a workspace, personal or team. Owners invite people by email, choose what each one can do, and can hand the whole workspace over.",
+      },
+      {
+        title: "A failed job costs nothing",
+        detail:
+          "Credits are held when a job starts, spent only when it finishes, and handed back if it fails. The ledger behind them can only be added to, never edited.",
+      },
+      {
+        title: "Video rendering has its own service",
+        detail:
+          "Rendering is slow, heavy work, so a Rust worker takes jobs from a queue and the web app stays quick. The worker holds no database access: each job arrives with everything it needs.",
+      },
+      {
+        title: "Two languages, one definition",
+        detail:
+          "The shape of every video job is written once in TypeScript and the Rust types are generated from it, so the editor and the renderer cannot drift apart unnoticed.",
+      },
+    ],
+  },
   {
     slug: "netcart",
     category: "client",
@@ -267,41 +333,6 @@ export const PROJECTS: Project[] = [
       },
     ],
   },
-
-  // ------------------------------------------------------------ consulting
-  {
-    slug: "cy-academy",
-    category: "consulting",
-    title: "CY Academy",
-    metaDescription:
-      "The client built the platform with AI assistance. We advised on project setup, connected transactional email, and walked them through course uploads.",
-    subtitle: "Technical direction for an AI-built course platform",
-    description:
-      "The client built the platform themselves with AI assistance. We advised on how to structure and set up the project, connected a working transactional email service, and walked them through the course upload workflow and the operational pieces that AI-generated scaffolding leaves out.",
-    coverImage: "/projects/cy-academy.png",
-    techStack: ["Architecture review", "Email deliverability", "Content workflow"],
-    status: "live",
-    externalUrl: "https://cyacademy.xyz",
-    year: 2026,
-    highlights: [
-      { label: "Engagement", value: "Advisory" },
-      { label: "Built by", value: "The client" },
-    ],
-  },
-  {
-    slug: "cy-udida-portfolio",
-    category: "consulting",
-    title: "CY Udida",
-    subtitle: "Portfolio site review and setup direction",
-    description:
-      "A personal portfolio for the same client. We reviewed the build and gave direction on setup and deployment. A small engagement, included because not every useful piece of work is a six-month contract.",
-    coverImage: "/projects/cy-udida-portfolio.png",
-    techStack: ["Review", "Deployment"],
-    status: "live",
-    externalUrl: "https://cyudida.com",
-    year: 2026,
-    highlights: [{ label: "Engagement", value: "Advisory" }],
-  },
 ];
 
 export function getAllProjects(): Project[] {
@@ -312,7 +343,7 @@ export function getProjectsByCategory(category: Project["category"]): Project[] 
   return PROJECTS.filter((project) => project.category === category);
 }
 
-/** Everything shown under /work — commissioned builds and advisory engagements. */
+/** Everything shown under /work: commissioned builds, plus any advisory work we list. */
 export function getWorkProjects(): Project[] {
   return PROJECTS.filter(
     (project) => project.category === "client" || project.category === "consulting",

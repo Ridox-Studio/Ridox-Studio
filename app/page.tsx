@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ArrowUpRight } from "lucide-react";
+import { Preloader } from "@/app/components/preloader/Preloader";
 import { OpeningCanvas } from "@/app/components/opening/OpeningCanvas";
 import { VelocityMarquee } from "@/app/components/marquee/VelocityMarquee";
 import { ProjectDeck } from "@/app/components/projects/ProjectDeck";
@@ -12,7 +12,7 @@ import { RevealGroup, RevealItem } from "@/app/components/shared/Reveal";
 import { BlogCard } from "@/app/components/blog/BlogCard";
 import { SectionRail } from "@/app/components/shared/SectionRail";
 import { Reveal } from "@/app/components/shared/Reveal";
-import { TransitionLink } from "@/app/components/transitions/TransitionLink";
+import { ArrowLink } from "@/app/components/shared/ArrowLink";
 import { MARQUEE_LINES, PROCESS_STEPS, SERVICES } from "@/app/data/content";
 import { getFeatured, getProjectsByCategory, getWorkProjects } from "@/app/data/projects";
 import { getAllPosts } from "@/app/lib/blog";
@@ -34,9 +34,6 @@ export const metadata: Metadata = {
   title: { absolute: `${SITE.name} | Software Development & Engineering Agency` },
 };
 
-const linkClass =
-  "inline-flex w-fit items-center gap-2 font-mono text-xs tracking-[0.15em] uppercase transition-colors";
-
 export default async function HomePage() {
   const clientWork = getFeatured(getWorkProjects(), 3);
   const studioWork = getFeatured(getProjectsByCategory("studio"), 3);
@@ -44,86 +41,34 @@ export default async function HomePage() {
 
   return (
     <main className="flex w-full flex-col">
+      <Preloader />
       <OpeningCanvas />
 
       <VelocityMarquee top={MARQUEE_LINES.first} bottom={MARQUEE_LINES.second} />
-
-      <section data-zone="indigo" className="flex w-full flex-col gap-8 py-8">
-        <Container>
-          <Reveal>
-            <SectionHeader
-              overline="Client work"
-              accent="indigo"
-              title="Work we can talk through line by line"
-              lede="Commissioned builds and advisory work. Fewer engagements than a big agency lists, each one we can talk through line by line."
-              action={
-                <TransitionLink
-                  href="/work"
-                  label="Work"
-                  className={`${linkClass} text-indigo-200 hover:text-indigo-100`}
-                >
-                  View all work
-                  <ArrowUpRight size={14} aria-hidden="true" />
-                </TransitionLink>
-              }
-            />
-          </Reveal>
-        </Container>
-        <SectionRail
-          overline="Client work"
-          accent="indigo"
-          title="Work we can talk through line by line"
-          action={
-            <TransitionLink
-              href="/work"
-              label="Work"
-              className={`${linkClass} shrink-0 text-indigo-200 hover:text-indigo-100`}
-            >
-              All work
-              <ArrowUpRight size={14} aria-hidden="true" />
-            </TransitionLink>
-          }
-        />
-        <Container>
-          <ProjectDeck projects={clientWork} />
-        </Container>
-      </section>
-
-      <VelocityMarquee top={MARQUEE_LINES.second} bottom={MARQUEE_LINES.first} />
 
       <section data-zone="amber" className="flex w-full flex-col gap-8 py-8">
         <Container>
           <Reveal>
             <SectionHeader
-              overline="Studio products"
+              overline="Our products"
               accent="amber"
               title="Products we build and run ourselves"
-              lede="We are a product studio that takes client work. These are ours — shipped, maintained, and the reason we know what we are selling."
+              lede="These are ours. Building and running them is how we know what we are selling."
               action={
-                <TransitionLink
-                  href="/studio"
-                  label="Studio"
-                  className={`${linkClass} text-amber-400 hover:text-amber-300`}
-                >
-                  Explore studio
-                  <ArrowUpRight size={14} aria-hidden="true" />
-                </TransitionLink>
+                <ArrowLink href="/studio" label="Studio">
+                  See our products
+                </ArrowLink>
               }
             />
           </Reveal>
         </Container>
         <SectionRail
-          overline="Studio products"
+          overline="Our products"
           title="Products we build and run ourselves"
           action={
-            <TransitionLink
-              href="/studio"
-              label="Studio"
-              className={`${linkClass} shrink-0 text-amber-400 hover:text-amber-300`}
-            >
+            <ArrowLink href="/studio" label="Studio" className="shrink-0">
               All products
-              <ArrowUpRight size={14} aria-hidden="true" />
-            </TransitionLink>
+            </ArrowLink>
           }
         />
         <Container>
@@ -131,21 +76,64 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      <section data-zone="indigo" className="flex w-full flex-col gap-8 py-14">
+      <VelocityMarquee top={MARQUEE_LINES.second} bottom={MARQUEE_LINES.first} />
+
+      <section data-zone="indigo" className="flex w-full flex-col gap-8 py-8">
         <Container>
           <Reveal>
             <SectionHeader
-              overline="Capabilities"
+              overline="Client work"
               accent="indigo"
-              title="Six surfaces, one system"
-              lede="We do not sell isolated deliverables. Every capability below exists because the others need it."
+              title="Our recent client work"
+              lede="Fewer projects than a big agency lists, and we can talk you through every one of them line by line."
+              action={
+                <ArrowLink href="/work" label="Work" accent="indigo">
+                  View all work
+                </ArrowLink>
+              }
             />
           </Reveal>
         </Container>
         <SectionRail
-          overline="Capabilities"
+          overline="Client work"
           accent="indigo"
-          title="Six surfaces, one system"
+          title="Our recent client work"
+          action={
+            <ArrowLink href="/work" label="Work" accent="indigo" className="shrink-0">
+              All work
+            </ArrowLink>
+          }
+        />
+        <Container>
+          <ProjectDeck projects={clientWork} />
+        </Container>
+      </section>
+
+      <section data-zone="indigo" className="flex w-full flex-col gap-8 py-14">
+        <Container>
+          <Reveal>
+            <SectionHeader
+              overline="Services"
+              accent="indigo"
+              title="What we can build for you"
+              lede="Web, mobile, cloud and AI, plus hands-on help for teams who already have a product."
+              action={
+                <ArrowLink href="/services" label="Services" accent="indigo">
+                  See all services
+                </ArrowLink>
+              }
+            />
+          </Reveal>
+        </Container>
+        <SectionRail
+          overline="Services"
+          accent="indigo"
+          title="What we can build for you"
+          action={
+            <ArrowLink href="/services" label="Services" accent="indigo" className="shrink-0">
+              All services
+            </ArrowLink>
+          }
         />
         <HorizontalScroll services={SERVICES} />
       </section>
@@ -154,19 +142,14 @@ export default async function HomePage() {
         <Container className="gap-8">
           <Reveal>
             <SectionHeader
-              overline="The process"
+              overline="How we work"
               accent="amber"
-              title="How an engagement actually runs"
-              lede="Four phases, each with a written artefact you keep whether or not we continue."
+              title="How a project runs"
+              lede="Four steps. You keep what we write down at each one, whether or not we continue."
               action={
-                <TransitionLink
-                  href="/process"
-                  label="Process"
-                  className={`${linkClass} text-amber-400 hover:text-amber-300`}
-                >
-                  Read the full process
-                  <ArrowUpRight size={14} aria-hidden="true" />
-                </TransitionLink>
+                <ArrowLink href="/process" label="How we work">
+                  See how we work
+                </ArrowLink>
               }
             />
           </Reveal>
@@ -179,19 +162,14 @@ export default async function HomePage() {
           <Container>
             <Reveal>
               <SectionHeader
-                overline="The blog"
+                overline="Blog"
                 accent="indigo"
-                title="Decisions, not adjectives"
-                lede="What we found in the code, and the reasoning behind the calls we made."
+                title="From the blog"
+                lede="Decisions, not adjectives: what we found in the code, and why we made the calls we did."
                 action={
-                  <TransitionLink
-                    href="/blog"
-                    label="Blog"
-                    className={`${linkClass} text-indigo-200 hover:text-indigo-100`}
-                  >
+                  <ArrowLink href="/blog" label="Blog" accent="indigo">
                     Read all posts
-                    <ArrowUpRight size={14} aria-hidden="true" />
-                  </TransitionLink>
+                  </ArrowLink>
                 }
               />
             </Reveal>

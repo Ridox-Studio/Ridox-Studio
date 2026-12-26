@@ -39,6 +39,7 @@ const ACCENTS = {
   cilbup: "indigo",
   risms: "indigo",
   resurgee: "indigo",
+  bolblar: "amber",
   netcart: "amber",
   "cy-academy": "amber",
   "cy-udida-portfolio": "amber",

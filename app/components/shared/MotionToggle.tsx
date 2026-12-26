@@ -2,7 +2,7 @@
 
 import clsx from "clsx";
 import { useEffect } from "react";
-import { useReducedMotion as useFramerReducedMotion } from "framer-motion";
+import { useOsReducedMotion } from "@/app/hooks/useReducedMotion";
 import { useMotionPrefs, type MotionMode } from "@/app/components/providers/MotionProvider";
 
 const OPTIONS: { mode: MotionMode; label: string }[] = [
@@ -32,11 +32,11 @@ export function MotionModeSync() {
  */
 export function MotionToggle() {
   const { mode, setMode } = useMotionPrefs();
-  const osReduce = useFramerReducedMotion();
+  const osReduce = useOsReducedMotion();
 
   // Report what is actually in effect, and why — the failure mode here is a
   // silently-disabled site with no way to tell which switch caused it.
-  const reduced = mode === "minimal" || (mode === "auto" && Boolean(osReduce));
+  const reduced = mode === "minimal" || (mode === "auto" && osReduce);
   const reason =
     mode === "minimal"
       ? "minimal mode"
@@ -62,7 +62,7 @@ export function MotionToggle() {
             aria-checked={mode === option.mode}
             onClick={() => setMode(option.mode)}
             className={clsx(
-              "rounded-full px-3 py-1.5 font-mono text-[0.6875rem] tracking-[0.15em] uppercase transition-colors",
+              "rounded-full px-3 py-1.5 font-body text-xs font-medium transition-colors",
               mode === option.mode
                 ? "bg-amber-400 text-surface-void"
                 : "text-content-secondary hover:text-content-primary",

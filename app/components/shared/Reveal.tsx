@@ -6,7 +6,15 @@ import { revealVariants, staggerChild, staggerParent } from "@/app/lib/motion";
 import { useReducedMotion } from "@/app/hooks/useReducedMotion";
 
 /**
- * Section entrance: 0.8s, fired at 20% viewport intersection (Section 11.4).
+ * Fires once an element's top edge is a little way into the viewport, however
+ * tall the element is. It used to wait for 20% of the element's own area, and
+ * a long list (the project gallery) can never show that much of itself on a
+ * laptop: /work loaded blank until the reader scrolled.
+ */
+const VIEWPORT = { once: true, amount: "some", margin: "0px 0px -5% 0px" } as const;
+
+/**
+ * Section entrance: 0.8s, fired as the section enters the viewport (Section 11.4).
  * The children are always in the server-rendered HTML — Framer Motion only
  * animates them, so the text stays indexable (Section 14.1).
  */
@@ -15,20 +23,11 @@ export function Reveal({
   className,
   delay = 0,
   as = "div",
-  amount = 0.2,
 }: {
   children: ReactNode;
   className?: string;
   delay?: number;
   as?: "div" | "section" | "li" | "article";
-  /**
-   * Fraction of the element's own area that must be on-screen before it
-   * reveals. The 0.2 default assumes a compact section — for something that
-   * can run much taller than the viewport (a long article body, say), that
-   * threshold may never be satisfiable on a phone, which looks like the
-   * reveal is stuck. Pass "some" (any pixel visible) for content like that.
-   */
-  amount?: number | "some" | "all";
 }) {
   const reduce = useReducedMotion();
   const Component = m[as];
@@ -39,7 +38,7 @@ export function Reveal({
       variants={revealVariants(reduce)}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount }}
+      viewport={VIEWPORT}
       transition={{ delay }}
     >
       {children}
@@ -68,7 +67,7 @@ export function RevealGroup({
       variants={staggerParent(reduce ? 0 : stagger)}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.2 }}
+      viewport={VIEWPORT}
     >
       {children}
     </Component>

@@ -3,12 +3,13 @@ import { PageHeader } from "@/app/components/shared/PageHeader";
 import { Container } from "@/app/components/shared/SectionHeader";
 import { InquiryForm } from "@/app/components/contact/InquiryForm";
 import { Reveal } from "@/app/components/shared/Reveal";
+import { PageBreadcrumb } from "@/app/components/shared/JsonLd";
 import { Footer } from "@/app/components/footer/Footer";
 import { buildPageMetadata } from "@/app/lib/metadata";
 import { SITE } from "@/app/lib/site";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Contact",
+  title: "Contact Ridox Studio",
   description:
     "Start a project with Ridox Studio. Tell us what you are building and what is in the way. We reply to every enquiry within two working days.",
   path: "/contact",
@@ -17,10 +18,11 @@ export const metadata: Metadata = buildPageMetadata({
 export default function ContactPage() {
   return (
     <main data-zone="amber" className="flex w-full flex-col">
+      <PageBreadcrumb name="Contact" path="/contact" />
       <PageHeader
-        overline="Start a reaction"
+        overline="Contact"
         accent="amber"
-        title="Contact"
+        title="Contact us"
         lede="No discovery-call funnel. Send the real problem and an engineer reads it."
       />
 

@@ -31,9 +31,11 @@ async function build(): Promise<string> {
   lines.push("## Core pages");
   lines.push("");
   lines.push(`- [Home](${SITE.url}/): what the studio does and who it is for`);
+  lines.push(`- [Services](${SITE.url}/services): what the studio builds and when each service fits`);
   lines.push(`- [Work](${SITE.url}/work): client engagements and case studies`);
-  lines.push(`- [Studio](${SITE.url}/studio): products and open-source tools built in-house`);
-  lines.push(`- [Process](${SITE.url}/process): how an engagement runs, discovery through handover`);
+  lines.push(`- [Products](${SITE.url}/studio): RISMS, Cilbup and Resurgee, built in-house`);
+  lines.push(`- [About](${SITE.url}/about): who the studio is and where the name comes from`);
+  lines.push(`- [How we work](${SITE.url}/process): how an engagement runs, discovery through handover`);
   lines.push(`- [Blog](${SITE.url}/blog): decisions and reasoning from inside the build`);
   lines.push(`- [Contact](${SITE.url}/contact): start a project`);
   lines.push("");

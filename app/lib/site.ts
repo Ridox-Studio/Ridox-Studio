@@ -96,13 +96,28 @@ export const FOUNDER = {
   sameAs: ["https://github.com/codad5", "https://www.linkedin.com/in/chibueze-aniezeofor"],
 } as const;
 
-/** Section 5.2 — 5 items max, no dropdowns, no sub-menus. */
+/**
+ * The main menu: the glass pill, the full-screen menu and the footer all read
+ * from here. Home is the logo, so it is not listed.
+ *
+ * Six items is the ceiling: it is what the pill holds at 768px. Labels are
+ * what a visitor would look for, not internal names, because Google also uses
+ * them as sitelink candidates. "Products" lives at /studio for that reason:
+ * the label got clearer, the URL kept its history.
+ */
 export const NAV_ITEMS = [
-  { label: "Home", href: "/", zone: "neutral" },
-  { label: "Work", href: "/work", zone: "indigo" },
-  { label: "Studio", href: "/studio", zone: "amber" },
-  { label: "Process", href: "/process", zone: "indigo" },
-  { label: "Contact", href: "/contact", zone: "amber" },
+  { label: "Services", href: "/services" },
+  { label: "Work", href: "/work" },
+  { label: "Products", href: "/studio" },
+  { label: "About", href: "/about" },
+  { label: "Blog", href: "/blog" },
+  { label: "Contact", href: "/contact" },
+] as const;
+
+/** Real pages that matter, but not enough for the main menu. */
+export const FOOTER_ITEMS = [
+  { label: "How we work", href: "/process" },
+  { label: "Privacy", href: "/privacy" },
 ] as const;
 
 export type NavItem = (typeof NAV_ITEMS)[number];

@@ -3,14 +3,15 @@ import { PageHeader } from "@/app/components/shared/PageHeader";
 import { Container } from "@/app/components/shared/SectionHeader";
 import { ProjectGallery } from "@/app/components/projects/ProjectGallery";
 import { ContactSection } from "@/app/components/contact/ContactSection";
+import { PageBreadcrumb } from "@/app/components/shared/JsonLd";
 import { Footer } from "@/app/components/footer/Footer";
 import { getProjectsByCategory } from "@/app/data/projects";
 import { buildPageMetadata } from "@/app/lib/metadata";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Studio Products",
+  title: "Our Products",
   description:
-    "Products and open-source tools built by Ridox Studio, including developer tooling, observability and design-token infrastructure born out of client work.",
+    "Software built by Ridox Studio: RISMS for Nigerian schools, Cilbup for creators who want messages and tips, and Resurgee for Google Tasks and Calendar.",
   path: "/studio",
 });
 
@@ -19,11 +20,12 @@ export default function StudioPage() {
 
   return (
     <main data-zone="amber" className="flex w-full flex-col">
+      <PageBreadcrumb name="Products" path="/studio" />
       <PageHeader
-        overline="Studio products"
+        overline="Products"
         accent="amber"
-        title="Our own products"
-        lede="We build and run our own products. They are how we prove the process before we sell it to anyone — the same architecture, the same standards, our own money."
+        title="Our products"
+        lede="We build and run our own software. It is how we test our process before we sell it to anyone: the same architecture, the same standards, our own money."
       />
       <Container className="pb-24">
         <ProjectGallery projects={projects} />

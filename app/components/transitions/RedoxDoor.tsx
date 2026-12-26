@@ -30,7 +30,7 @@ function SkipAfterDelay({ onSkip }: { onSkip: () => void }) {
     <button
       type="button"
       onClick={onSkip}
-      className="absolute top-6 right-6 flex min-h-11 min-w-11 items-center rounded-sm px-3 font-mono text-xs text-surface-void underline decoration-surface-void/40 underline-offset-4"
+      className="absolute top-6 right-6 flex min-h-11 min-w-11 items-center rounded-sm px-3 font-body text-sm font-semibold text-surface-void underline decoration-surface-void/40 underline-offset-4"
     >
       Taking a while? Turn off motion
     </button>

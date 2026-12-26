@@ -24,7 +24,7 @@ export function SectionHeader({
           <p
             className={clsx(
               "type-overline font-mono",
-              accent === "amber" ? "text-amber-400" : "text-indigo-300",
+              accent === "amber" ? "text-amber-400" : "text-indigo-200",
             )}
           >
             {overline}

@@ -7,8 +7,8 @@ export const contentType = OG_CONTENT_TYPE;
 export default function Image() {
   return renderOgImage({
     overline: "Client work",
-    title: "Case studies",
-    subtitle: "Systems built under real constraints.",
+    title: "Our client work",
+    subtitle: "Software we built for clients.",
     cta: "Read the case studies",
     accent: "indigo",
   });

@@ -32,6 +32,15 @@ function wpImagePatterns(): NonNullable<NextConfig["images"]>["remotePatterns"] 
 }
 
 const nextConfig: NextConfig = {
+  // The About post became a page. Permanent, so search engines move with it.
+  async redirects() {
+    return [
+      // Advisory projects we no longer list.
+      { source: "/work/cy-academy", destination: "/work", permanent: true },
+      { source: "/work/cy-udida-portfolio", destination: "/work", permanent: true },
+      { source: "/blog/about-ridox-studio", destination: "/about", permanent: true },
+    ];
+  },
   images: {
     formats: ["image/avif", "image/webp"],
     // Project covers are first-party SVGs in /public/projects. The CSP below
