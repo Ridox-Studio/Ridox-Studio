@@ -77,6 +77,16 @@
    Tailwind v4 theme mapping (replaces the v3 tailwind.config.ts)
    ============================================================ */
 
+/* Room for a whole project card pinned to the screen. Anything smaller (phones
+   and upright tablets) gets a plain list instead. */
+@custom-variant deck (@media (min-width: 64rem) and (min-height: 40rem));
+/* Its exact opposite. Written out because Tailwind's own `not-deck` produces a
+   media query browsers reject, and the rule is silently dropped. */
+@custom-variant flat (@media not all and (min-width: 64rem) and (min-height: 40rem));
+
+/* Not a phone, whichever way it is held. Keep in step with useHasRoom(). */
+@custom-variant roomy (@media (min-width: 48rem) and (min-height: 30rem));
+
 @theme inline {
   --color-amber-50: var(--amber-50);
   --color-amber-100: var(--amber-100);

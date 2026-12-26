@@ -270,6 +270,8 @@ One navigation in two states:
 - **After 80px of scroll:** the pill shrinks to the logo mark and flies to the
   floating trigger, wherever the reader last parked it (bottom right by
   default). Back at the top, it returns.
+- **On phones** there is no floating trigger: it covered content. The pill
+  slides away on scrolling down and returns on scrolling up.
 
 The trigger opens the **full-screen overlay menu**, split along the logo's
 diagonal: amber tint on the left, indigo on the right, links staggered down the
@@ -742,8 +744,8 @@ Every signature interaction must feel **equally intentional** on mobile. This is
 
 | Aspect | Desktop | Mobile |
 |---|---|---|
-| Trigger position | Bottom-right corner | Bottom-right corner (unchanged) |
-| Trigger size | ~40px | **~48px** (meets 44px minimum tap target) |
+| Trigger position | Bottom-right corner | None: the pill returns on scrolling up |
+| Trigger size | ~40px | None |
 | Tap behavior | Click → overlay | Tap → same full-screen overlay |
 | Overlay layout | Diagonal split with links along the diagonal | **Full-screen vertical stack** — the diagonal Amber/Indigo tint background stays, but links are stacked vertically centered with large tap targets (`py-4` per link, `text-2xl`). The diagonal slash is rendered as a decorative background element, not a functional divider |
 | Dismiss | Click logo or click outside | Tap the logo mark (now at top of overlay) or swipe down |
@@ -774,8 +776,8 @@ Every signature interaction must feel **equally intentional** on mobile. This is
 | Aspect | Desktop | Mobile |
 |---|---|---|
 | Card layout | Split — image on one side, details on other | **Vertical stack within each card** — image on top (16:9 aspect, full-width), details below |
-| Sticky stacking behavior | `100vh` sticky per card, scroll-driven scale/translate | **Same sticky stacking** — this works well on mobile because each card is a full swipe-height. Reduce to `90vh` per card so users can see the next card peeking underneath |
-| Card scale-down on stack | `scale: 0.95` | `scale: 0.97` — less dramatic on small screens |
+| Sticky stacking behavior | `100vh` sticky per card, scroll-driven scale/translate | **None.** A plain list at natural height: a pinned card cut its button off, and the next one covered it too soon |
+| Card scale-down on stack | `scale: 0.95` | None |
 | Number of projects shown | 5–8 | **3–5** on homepage preview — link to `/work` for full list |
 | Tech stack pills | Horizontal row with wrapping | Same, but `text-[10px]` and `px-2` to fit more per row |
 
