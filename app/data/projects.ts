@@ -213,6 +213,69 @@ export const PROJECTS: Project[] = [
 
   // ---------------------------------------------------------------- client
   {
+    slug: "bolblar",
+    category: "client",
+    title: "Bolblar",
+    metaDescription:
+      "AI tools for video creators: cut Shorts from long videos, score a YouTube channel and plan the week. A Next.js app with a Rust video renderer.",
+    subtitle: "AI tools for creators, from first cut to channel growth",
+    description:
+      "Creators paste in a long video and get captioned Shorts back, then see what is working on their YouTube channel and what to do next. We built it from the first commit: the web app, the credit billing, and the separate Rust service that renders the video.",
+    coverImage: "/projects/bolblar.png",
+    techStack: [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Rust",
+      "FFmpeg",
+      "Remotion",
+      "PostgreSQL",
+      "Redis",
+    ],
+    status: "live",
+    externalUrl: "https://bolblar.com",
+    year: 2026,
+    featured: true,
+    highlights: [
+      { label: "What it does", value: "Make · Grow · Sell" },
+      { label: "Services", value: "Web app · Rust render worker" },
+      { label: "Pricing model", value: "Credits and plans" },
+    ],
+    credits: "The client contributes to the code alongside us.",
+    features: [
+      {
+        title: "One long video in, several Shorts out",
+        detail:
+          "It listens to the whole video, picks and scores the strongest moments, and cuts each one with its own headline and captions. The crop follows the speaker's face, and splits the frame when there are two.",
+      },
+      {
+        title: "A channel score that explains itself",
+        detail:
+          "Trust Score measures a connected YouTube channel on up to six things, from upload consistency to growth. A measure it cannot read is left out and the page says so, instead of quietly counting as zero.",
+      },
+      {
+        title: "Three moves a week, not a wall of charts",
+        detail:
+          "Growth Pilot turns the channel's own numbers into at most three jobs for the week. Each comes with the reason behind it and a button to the tool that does it.",
+      },
+      {
+        title: "A failed job costs nothing",
+        detail:
+          "Credits are held when a job starts, spent only when it finishes, and handed back if it fails. The ledger behind them can only be added to, never edited.",
+      },
+      {
+        title: "Video rendering has its own service",
+        detail:
+          "Rendering is slow, heavy work, so a Rust worker takes jobs from a queue and the web app stays quick. The worker holds no database access: each job arrives with everything it needs.",
+      },
+      {
+        title: "Two languages, one definition",
+        detail:
+          "The shape of every video job is written once in TypeScript and the Rust types are generated from it, so the editor and the renderer cannot drift apart unnoticed.",
+      },
+    ],
+  },
+  {
     slug: "netcart",
     category: "client",
     title: "Netcart",

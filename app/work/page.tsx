@@ -11,7 +11,7 @@ import { buildPageMetadata } from "@/app/lib/metadata";
 export const metadata: Metadata = buildPageMetadata({
   title: "Our Client Work",
   description:
-    "Client projects from Ridox Studio: a marketplace built end to end, plus technical advice for teams who built their own product. See what we did on each.",
+    "Client projects from Ridox Studio: AI video tools for creators, a marketplace built end to end, and technical advice for teams with their own product.",
   path: "/work",
 });
 
