@@ -1,23 +1,56 @@
 "use client";
 
-import { m } from "framer-motion";
-import type { ReactNode } from "react";
-import { revealVariants, staggerChild, staggerParent } from "@/app/lib/motion";
-import { useReducedMotion } from "@/app/hooks/useReducedMotion";
+import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useHydrated } from "@/app/hooks/useHydrated";
+
+/** Matches the reveal transitions in globals.css. */
+const REVEAL_SECONDS = 0.8;
 
 /**
- * Fires once an element's top edge is a little way into the viewport, however
- * tall the element is. It used to wait for 20% of the element's own area, and
- * a long list (the project gallery) can never show that much of itself on a
- * laptop: /work loaded blank until the reader scrolled.
+ * Section entrance, fired once the element's top edge is a little way into the
+ * viewport (Section 11.4).
+ *
+ * The server sends everything visible, and only this effect hides anything. A
+ * reader on a slow connection can read the page long before the scripts land;
+ * it used to stay blank until they did. So on a first load, whatever is
+ * already on screen is left alone, and only what is further down gets an
+ * entrance. After an in-app navigation the scripts are here, so everything does.
  */
-const VIEWPORT = { once: true, amount: "some", margin: "0px 0px -5% 0px" } as const;
+function useReveal(totalSeconds: number) {
+  const ref = useRef<HTMLDivElement>(null);
+  const hydrated = useHydrated();
+  // The first render's answer: false means this markup came from the server.
+  const [clientMounted] = useState(hydrated);
 
-/**
- * Section entrance: 0.8s, fired as the section enters the viewport (Section 11.4).
- * The children are always in the server-rendered HTML — Framer Motion only
- * animates them, so the text stays indexable (Section 14.1).
- */
+  useLayoutEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+    if (!clientMounted && node.getBoundingClientRect().top < window.innerHeight) return;
+
+    let timer = 0;
+    node.dataset.reveal = "waiting";
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        node.dataset.reveal = "shown";
+        // Hands the element's own hover transitions back once it has arrived.
+        timer = window.setTimeout(() => delete node.dataset.reveal, totalSeconds * 1000 + 100);
+      },
+      { rootMargin: "0px 0px -5% 0px" },
+    );
+    observer.observe(node);
+
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(timer);
+      delete node.dataset.reveal;
+    };
+  }, [clientMounted, totalSeconds]);
+
+  return ref;
+}
+
 export function Reveal({
   children,
   className,
@@ -29,24 +62,22 @@ export function Reveal({
   delay?: number;
   as?: "div" | "section" | "li" | "article";
 }) {
-  const reduce = useReducedMotion();
-  const Component = m[as];
+  const ref = useReveal(delay + REVEAL_SECONDS);
+  // One element type for the ref; every option is a plain HTMLElement.
+  const Component = as as "div";
 
   return (
     <Component
+      ref={ref}
       className={className}
-      variants={revealVariants(reduce)}
-      initial="hidden"
-      whileInView="visible"
-      viewport={VIEWPORT}
-      transition={{ delay }}
+      style={delay ? ({ "--reveal-delay": `${delay}s` } as CSSProperties) : undefined}
     >
       {children}
     </Component>
   );
 }
 
-/** Staggers its direct <RevealItem> children as the group enters the viewport. */
+/** Staggers its <RevealItem> children as the group enters the viewport. */
 export function RevealGroup({
   children,
   className,
@@ -58,16 +89,16 @@ export function RevealGroup({
   stagger?: number;
   as?: "div" | "ul" | "ol";
 }) {
-  const reduce = useReducedMotion();
-  const Component = m[as];
+  // The stylesheet counts the first eight items; later ones arrive with the eighth.
+  const ref = useReveal(stagger * 8 + REVEAL_SECONDS);
+  const Component = as as "div";
 
   return (
     <Component
+      ref={ref}
       className={className}
-      variants={staggerParent(reduce ? 0 : stagger)}
-      initial="hidden"
-      whileInView="visible"
-      viewport={VIEWPORT}
+      data-reveal-group=""
+      style={{ "--reveal-stagger": `${stagger}s` } as CSSProperties}
     >
       {children}
     </Component>
@@ -77,17 +108,14 @@ export function RevealGroup({
 export function RevealItem({
   children,
   className,
-  as = "div",
+  as: Component = "div",
 }: {
   children: ReactNode;
   className?: string;
   as?: "div" | "li" | "article";
 }) {
-  const reduce = useReducedMotion();
-  const Component = m[as];
-
   return (
-    <Component className={className} variants={staggerChild(reduce)}>
+    <Component className={className} data-reveal-item="">
       {children}
     </Component>
   );

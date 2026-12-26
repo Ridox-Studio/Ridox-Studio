@@ -1,9 +1,8 @@
 "use client";
 
 import { m, useSpring } from "framer-motion";
-import { useEffect } from "react";
+import { useEffect, type CSSProperties } from "react";
 import { ArrowUpRight } from "lucide-react";
-import { EASING } from "@/app/lib/motion";
 import { SERVICES } from "@/app/data/content";
 import { getProjectsByCategory, getWorkProjects } from "@/app/data/projects";
 import { SITE } from "@/app/lib/site";
@@ -55,6 +54,18 @@ const CANVAS_META = [
   { label: "Client projects", value: pad(getWorkProjects().length) },
 ];
 
+/**
+ * One line's entrance. CSS rather than Framer Motion (`.hero-rise` in
+ * globals.css), so the headline appears without waiting for any script.
+ */
+function rise(distance: number, seconds: number, delay: number): CSSProperties {
+  return {
+    "--rise": `${distance}px`,
+    animationDuration: `${seconds}s`,
+    animationDelay: `${delay}s`,
+  } as CSSProperties;
+}
+
 /** Section 6.2 — the opening canvas. Not a hero. */
 export function OpeningCanvas() {
   const reduce = useReducedMotion();
@@ -101,14 +112,12 @@ export function OpeningCanvas() {
       </div>
 
       <div className="relative flex w-full max-w-[1400px] flex-col gap-8">
-        <m.p
-          className="type-overline font-mono text-content-tertiary"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.2, ease: EASING.reveal }}
+        <p
+          className="hero-rise type-overline font-mono text-content-tertiary"
+          style={rise(0, 0.6, 0.2)}
         >
           Software engineering studio ◆ Nigeria
-        </m.p>
+        </p>
 
         {/* The visible wordmark is the two stacked blocks; the descriptive
             phrase is what search engines and screen readers read as the H1.
@@ -118,35 +127,29 @@ export function OpeningCanvas() {
             {SITE.name} — a software engineering agency building web, mobile,
             cloud and AI systems
           </span>
-          <m.span
+          <span
             aria-hidden="true"
-            className="type-mega block"
-            initial={{ opacity: 0, y: reduce ? 0 : 60 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: reduce ? 0.3 : 0.9, delay: 0.3, ease: EASING.redox }}
+            className="hero-rise type-mega block"
+            style={rise(60, 0.9, 0.3)}
           >
             RIDOX
-          </m.span>
-          <m.span
+          </span>
+          <span
             aria-hidden="true"
-            className="type-mega type-mega-outline block"
-            initial={{ opacity: 0, y: reduce ? 0 : 60 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: reduce ? 0.3 : 0.9, delay: 0.42, ease: EASING.redox }}
+            className="hero-rise type-mega type-mega-outline block"
+            style={rise(60, 0.9, 0.42)}
           >
             STUDIO
-          </m.span>
+          </span>
         </h1>
 
-        <m.p
-          className="max-w-xl text-lg leading-relaxed text-content-primary md:text-xl"
-          initial={{ opacity: 0, y: reduce ? 0 : 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: reduce ? 0.3 : 0.7, delay: 0.65, ease: EASING.reveal }}
+        <p
+          className="hero-rise max-w-xl text-lg leading-relaxed text-content-primary md:text-xl"
+          style={rise(20, 0.7, 0.65)}
         >
           We design and build web apps, mobile apps, cloud infrastructure and AI
           features for businesses. We also build and run products of our own.
-        </m.p>
+        </p>
 
         {/* The hero had no path forward — a reader who did not want to scroll
             six sections had no way to act.
@@ -164,11 +167,9 @@ export function OpeningCanvas() {
             /contact's own "no discovery-call funnel, not a calendar link":
             nothing here promises a call, only that a message gets read and
             answered. */}
-        <m.div
-          className="flex flex-wrap items-center gap-x-8 gap-y-4"
-          initial={{ opacity: 0, y: reduce ? 0 : 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: reduce ? 0.3 : 0.7, delay: 0.72, ease: EASING.reveal }}
+        <div
+          className="hero-rise flex flex-wrap items-center gap-x-8 gap-y-4"
+          style={rise(20, 0.7, 0.72)}
         >
           <MagneticButton href="/contact" label="Contact">
             Tell us your idea
@@ -181,13 +182,11 @@ export function OpeningCanvas() {
             See our work
             <ArrowUpRight size={14} aria-hidden="true" />
           </TransitionLink>
-        </m.div>
+        </div>
 
-        <m.dl
-          className="flex flex-wrap gap-x-10 gap-y-4 border-t border-edge-subtle pt-6"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.8, ease: EASING.reveal }}
+        <dl
+          className="hero-rise flex flex-wrap gap-x-10 gap-y-4 border-t border-edge-subtle pt-6"
+          style={rise(0, 0.6, 0.8)}
         >
           {CANVAS_META.map((item) => (
             <div key={item.label} className="flex flex-col gap-1">
@@ -199,7 +198,7 @@ export function OpeningCanvas() {
               </dd>
             </div>
           ))}
-        </m.dl>
+        </dl>
       </div>
 
       {/* Scroll indicator — the vertical strip carries this on desktop, so

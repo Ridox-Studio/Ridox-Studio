@@ -3,8 +3,7 @@
 import { useCallback, useSyncExternalStore } from "react";
 import { LazyMotion } from "framer-motion";
 import { useHasPointer } from "@/app/hooks/useMediaQuery";
-
-const MOTION_MODE_KEY = "ridox_motion_mode";
+import { MOTION_MODE_KEY } from "@/app/lib/motion-mode";
 
 /**
  * `auto`    — follow the OS `prefers-reduced-motion` setting (the default).

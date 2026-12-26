@@ -234,9 +234,122 @@ html.lenis body {
 
 /* The intro plays once per visit. The inline script in app/layout.tsx sets
    this attribute before first paint, so a repeat load never flashes it. */
-html[data-intro="seen"] #ridox-preloader {
+html[data-intro="seen"] #ridox-preloader,
+html[data-motion="minimal"] #ridox-preloader {
   display: none;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion="full"]) #ridox-preloader {
+    display: none;
+  }
+}
+
+/* Intro (Section 6.1). Timed from first paint and needing no JavaScript: the
+   door holds for 1.6s, parts over 1.2s, and is gone at 2.8s whatever has or
+   has not finished loading. */
+#ridox-preloader {
+  animation: intro-gone 1ms 2.8s forwards;
+}
+
+/* The halves slide past each other ALONG their shared edge (SLASH_AXIS in
+   lib/motion.ts), so the door stays sealed until it opens. */
+.intro-half {
+  animation:
+    intro-hold 1.6s ease-in-out,
+    intro-part 1.2s 1.6s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+.intro-chrome {
+  animation: intro-fade 0.3s 1.6s forwards;
+}
+
+.intro-cursor {
+  animation: intro-fade 0.8s linear infinite;
+}
+
+@keyframes intro-hold {
+  25% {
+    translate: calc(-2.232% * var(--intro-side)) calc(9.3% * var(--intro-side));
+  }
+  50% {
+    translate: 0 0;
+  }
+  75% {
+    translate: calc(2.232% * var(--intro-side)) calc(-9.3% * var(--intro-side));
+  }
+}
+
+@keyframes intro-part {
+  to {
+    translate: calc(-110% * var(--intro-side)) calc(-110% * var(--intro-side));
+  }
+}
+
+@keyframes intro-fade {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes intro-gone {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* Homepage headline. Each line sets its own distance, duration and delay. */
+.hero-rise {
+  animation: hero-rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    translate: 0 var(--rise, 0);
+  }
+}
+
+html[data-motion="minimal"] .hero-rise {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion="full"]) .hero-rise {
+    animation: none;
+  }
+}
+
+/* Section entrances. Reveal.tsx adds data-reveal once scripts are running, so
+   nothing is ever hidden without them. Screen only: a printout has no scroll. */
+@media screen {
+  [data-reveal="waiting"]:not([data-reveal-group]),
+  [data-reveal="waiting"] [data-reveal-item] {
+    opacity: 0;
+    translate: 0 2rem;
+  }
+
+  [data-reveal="shown"]:not([data-reveal-group]),
+  [data-reveal="shown"] [data-reveal-item] {
+    transition:
+      opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0s),
+      translate 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0s);
+  }
+
+  html[data-motion="minimal"] [data-reveal],
+  html[data-motion="minimal"] [data-reveal-item] {
+    translate: none;
+    transition-duration: 0.2s;
+  }
+}
+
+[data-reveal-item]:nth-child(2) { --reveal-delay: calc(var(--reveal-stagger) * 1); }
+[data-reveal-item]:nth-child(3) { --reveal-delay: calc(var(--reveal-stagger) * 2); }
+[data-reveal-item]:nth-child(4) { --reveal-delay: calc(var(--reveal-stagger) * 3); }
+[data-reveal-item]:nth-child(5) { --reveal-delay: calc(var(--reveal-stagger) * 4); }
+[data-reveal-item]:nth-child(6) { --reveal-delay: calc(var(--reveal-stagger) * 5); }
+[data-reveal-item]:nth-child(7) { --reveal-delay: calc(var(--reveal-stagger) * 6); }
+[data-reveal-item]:nth-child(n + 8) { --reveal-delay: calc(var(--reveal-stagger) * 7); }
 
 /* ============================================================
    Type scale (Section 3.2)
