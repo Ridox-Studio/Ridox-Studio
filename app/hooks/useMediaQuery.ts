@@ -37,6 +37,11 @@ export function useHasRoom() {
   return useMediaQuery("(min-width: 48rem) and (min-height: 30rem)");
 }
 
+/** True on a phone held sideways: the height half of useHasRoom(). */
+export function useIsShort() {
+  return useMediaQuery("not all and (min-height: 30rem)");
+}
+
 /** True when a real pointer exists — gates every cursor-driven effect. */
 export function useHasPointer() {
   return useMediaQuery("(hover: hover)");
