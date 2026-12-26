@@ -5,7 +5,7 @@ import { AnimatePresence } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { FloatingTrigger } from "@/app/components/navigation/FloatingTrigger";
 import { GlassPill } from "@/app/components/navigation/GlassPill";
-import { useHydrated } from "@/app/hooks/useHydrated";
+import { useHasRoom } from "@/app/hooks/useMediaQuery";
 import { useTransition } from "@/app/components/transitions/TransitionContext";
 
 /**
@@ -39,14 +39,48 @@ function useDocked(): boolean {
   return docked;
 }
 
+/** Ignores the few pixels a resting thumb moves. */
+const DIRECTION_THRESHOLD = 8;
+
+/** True while the reader scrolls down, false as soon as they scroll back up. */
+function useScrollingDown(): boolean {
+  const [down, setDown] = useState(false);
+
+  useEffect(() => {
+    let last = window.scrollY;
+    const onScroll = () => {
+      // Safari reports positions past both ends while the page bounces.
+      const end = document.documentElement.scrollHeight - window.innerHeight;
+      const y = Math.min(Math.max(window.scrollY, 0), Math.max(end, 0));
+      if (y < COLLAPSE_AT) {
+        last = y;
+        setDown(false);
+        return;
+      }
+      if (Math.abs(y - last) < DIRECTION_THRESHOLD) return;
+      setDown(y > last);
+      last = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  return down;
+}
+
 /**
- * One navigation in two states. At the top of the page it is a glass pill
- * with the links written out; once the reader scrolls, the pill shrinks and
- * flies to the floating trigger, wherever they last parked it.
+ * Desktop: one navigation in two states. At the top of the page it is a glass
+ * pill with the links written out; once the reader scrolls, the pill shrinks
+ * and flies to the floating trigger, wherever they last parked it.
+ *
+ * Phones: only the pill. A floating button covers content on a narrow screen,
+ * so the pill slides away while reading down and returns on scrolling up.
  */
 export function SiteNav() {
-  const docked = useDocked();
-  const hydrated = useHydrated();
+  const hasRoom = useHasRoom();
+  const atTop = useDocked();
+  const scrollingDown = useScrollingDown();
+  const docked = !hasRoom || atTop;
   const [open, setOpen] = useState(false);
   const { covered } = useTransition();
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -75,14 +109,15 @@ export function SiteNav() {
     <>
       <GlassPill
         docked={docked}
+        tucked={!hasRoom && scrollingDown && !expanded}
         expanded={expanded}
         onToggle={toggle}
         onNavigate={dismiss}
         targetRef={triggerRef}
       />
-      {/* Client only: its first render reads the reader's saved position. The
-          pill is the navigation until then, and without JavaScript. */}
-      {hydrated && (
+      {/* Never on a phone, and client only (the query is false on the server):
+          its first render reads the reader's saved position. */}
+      {hasRoom && (
         <FloatingTrigger
           ref={triggerRef}
           visible={!docked}

@@ -9,6 +9,8 @@ import type { ReactNode } from "react";
  * Placed as a sibling *after* the full SectionHeader: the big heading still
  * introduces the section, and this takes over as it scrolls away. It unsticks
  * automatically at the end of its parent section.
+ *
+ * Not on phones: the navigation pill returns to the same strip of screen.
  */
 export function SectionRail({
   overline,
@@ -23,7 +25,7 @@ export function SectionRail({
 }) {
   return (
     <div
-      className="sticky top-0 z-30 flex h-[var(--rail-h)] w-full justify-center border-y border-edge-subtle bg-surface-deep/85 px-6 backdrop-blur-md md:px-12"
+      className="sticky top-0 z-30 hidden h-[var(--rail-h)] w-full justify-center border-y border-edge-subtle bg-surface-deep/85 px-6 backdrop-blur-md md:px-12 roomy:flex"
     >
       <div className="flex w-full max-w-[1400px] items-center justify-between gap-4">
         <div className="flex min-w-0 items-baseline gap-3">

@@ -28,6 +28,15 @@ export function useIsDesktop() {
   return useMediaQuery("(min-width: 48rem)");
 }
 
+/**
+ * False on a phone, whichever way it is held: sideways, a phone is wide enough
+ * for `md` but far too short for anything that floats or pins. Matches the
+ * `roomy` variant in globals.css.
+ */
+export function useHasRoom() {
+  return useMediaQuery("(min-width: 48rem) and (min-height: 30rem)");
+}
+
 /** True when a real pointer exists — gates every cursor-driven effect. */
 export function useHasPointer() {
   return useMediaQuery("(hover: hover)");

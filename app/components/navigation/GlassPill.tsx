@@ -86,12 +86,15 @@ const OPEN_CLIP = inset(-48, -48, 32);
  */
 export function GlassPill({
   docked,
+  tucked,
   expanded,
   onToggle,
   onNavigate,
   targetRef,
 }: {
   docked: boolean;
+  /** Phones only: slid off the top while the reader scrolls down. */
+  tucked: boolean;
   expanded: boolean;
   onToggle: () => void;
   onNavigate: () => void;
@@ -161,8 +164,10 @@ export function GlassPill({
   return (
     <header
       className={clsx(
-        "pointer-events-none fixed inset-x-0 top-[max(1rem,env(safe-area-inset-top))] z-[45] flex justify-center px-4 transition-opacity duration-300",
+        "pointer-events-none fixed inset-x-0 top-[max(1rem,env(safe-area-inset-top))] z-[45] flex justify-center px-4 transition-[opacity,translate] duration-300 ease-out motion-reduce:transition-opacity",
         covered && "opacity-0",
+        // Keyboard focus brings it back, so a link is never focused off screen.
+        tucked && "-translate-y-[calc(100%+3rem)] has-[:focus-visible]:translate-y-0",
       )}
     >
       <div ref={slotRef} className="w-full max-w-sm md:w-auto md:max-w-none">
